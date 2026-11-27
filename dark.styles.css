@@ -54,3 +54,14 @@
     font-size: 1rem;
     
  }
+
+/* This styles the search box and keeps it compact in the top bar. */
+ .search-bar {
+    width: 10rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-secondary-border);
+    border-radius: 1.4rem;
+    background-color: var(--color-background);
+    color: var(--color-text-on-primary);
+    font-size: 1rem;
+ }
