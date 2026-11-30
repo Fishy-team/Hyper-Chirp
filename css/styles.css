@@ -1,1 +1,215 @@
+ 
+ :root {
+    --color-primary: #000000;
+    --color-text-on-primary: #fff;
+    --color-button: #ff7300;
+    --color-border-light: #f3f0ed;
+    --color-background: #141414;
+    --color-secondary-border: #FFA844;
 
+ }
+
+
+ body {
+    width: 100%;
+    margin: 0;
+    background-color: var(--color-background);
+    
+ }
+
+    
+ nav {
+    
+    position: sticky;
+ }
+
+ ul {
+    display: flex;
+    align-items: center;
+    padding: 0rem 2rem;
+    justify-content: space-between;
+    list-style: none;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    height: 6rem;
+    margin-top: 0;
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    border-bottom-style: groove;
+    border-color: var(--color-secondary-border);
+
+   
+ }
+
+/* Feed/Posts section */
+.feed-column {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   width: 600px;
+   max-width: 100%;
+   margin: 3rem auto 2rem auto;
+   gap: 1rem;
+}
+.foryou {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: 100%;
+   padding: 0rem 2rem;
+   list-style: none;
+   font-family: sans-serif;
+   height: 2rem;
+   margin-top: 0;
+   background-color: var(--color-background);
+   color: var(--color-text-on-primary);
+   border: 1px solid var(--color-secondary-border);
+}
+
+/* Editor section */
+.card {
+   background-color: var(--color-primary);
+   border-radius: 1rem;
+   padding: 1rem;
+   color: var(--color-text-on-primary);
+}
+
+.editor-box{
+   display: flex;
+   flex-direction: column;
+   width: 540px;
+   max-width: 100%;
+   gap: 1rem;
+}
+
+.editor-top{
+   display: flex;
+   align-items: flex-start;
+   gap: 1rem;
+   width: 100%;
+}
+
+.fish-avatar{
+   width: 2.5rem;
+   height: 2.5rem;
+   border-radius: 50%;
+   background-color: var(--color-text-on-primary);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+}
+
+textarea {
+   width: 100%;
+   min-height: 100px;
+   padding: 0.5rem;
+   border: none;
+   outline: none;
+   resize: none;
+   font-family: inherit;
+   font-size: 1rem;
+}
+
+.editor-feelings{
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 0.3rem;
+   padding: 0.5rem 0;
+   border-top: 1px solid var(--color-secondary-border);
+   font-size: 14px;
+}
+
+.editor-bottom{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+
+.post-btn{
+   background-color: var(--color-button);
+   color: var(--color-text-on-primary);
+   border: none;
+   padding: 0.5rem 1rem;
+   border-radius: 1.2rem;
+   font-weight: bold;
+}
+
+/*placeholder for posts*/
+#posts-feed {
+   display: flex;
+   flex-direction: column;
+   width: 33.75rem; 
+   max-width: 100%;
+   gap: 1rem;
+   Color: var(--color-text-on-primary);
+}
+
+.post-card {
+   display: flex;
+   flex-direction: column;
+   gap: 0.75rem;
+   overflow-wrap: break-word;
+}
+
+.post-header {
+   display: flex;
+   align-items: center;
+   gap: 0.75rem;
+}
+
+.post-meta {
+   display: flex;
+   flex-direction: column;
+}
+
+.post-author {
+   font-weight: bold;
+   font-size: 0.95rem;
+}
+
+.post-time {
+   font-size: 0.75rem;
+   opacity: 0.7;
+}
+
+/*pushes feeling to the right side of the header*/
+.post-tag {
+   margin-left: auto;
+   font-size: 0.75rem;
+   padding: 0.25rem 0.65rem;
+   border-radius: 1rem;
+   border: 0.0625rem solid var(--color-secondary-border);
+   font-weight: 600;
+}
+
+.post-content {
+   margin: 0;
+   line-height: 1.5;
+   font-size: 1rem;
+}
+
+.post-footer {
+   display: flex;
+   justify-content: flex-end;
+   border-top: 0.0625rem solid var(--color-secondary-border);
+   padding-top: 0.5rem;
+}
+
+.like-btn {
+   background: transparent;
+   border: 0.0625rem solid var(--color-secondary-border);
+   border-radius: 1rem;
+   padding: 0.15rem 0.30rem;
+   font-size: 0.85rem;
+   cursor: pointer;
+   color: var(--color-text-on-primary);
+}
+
+.like-btn.liked {
+   background-color: rgb(227, 56, 56);
+   color: var(--color-text-on-primary);
+   border-color: var(--color-button);
+   font-weight: bold;
+}

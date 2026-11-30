@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Pond</title>
   <link rel="stylesheet" href="css/dark.styles.css" />
+  <link rel="stylesheet" href="css/styles.css" />
  
 </head>
 <body>
   <header>
   </header>
-  </main>
   <div>
     <nav>
     <ul>
@@ -35,8 +35,8 @@
   </div>
   </div>
     <div>
-    <!--content-->
-    <div>
+    <!--content-->
+    <div>
   <main class="pond-workspace">
   <aside class="left-sidebar" aria-label="Pond sidebar">
     <div class="left-sidebar-top">
@@ -128,16 +128,116 @@
   </div>
  </div>
 </div>
-    </div> 
-    <div>
-      <!--center column-->
-    </div>
-    <div>
-      <!--right column-->
-    </div>
-  </div>
+  </div> 
+    <div>
+      <!--center column-->
+    </div>
+    <div>
+      <!--right column-->
+    </div>
+  </div>
   
+    <div>
+      <!--content-->
 
+      <div>
+        <!--left column-->
+      </div>
+      
+      
+      <section class="feed-column"> <!--center column-->
+
+        <div class="foryou">
+          <!--For you box-->
+          <h3>For you</h3>
+        </div>
+
+        <div class="card editor-box">
+          <div class="editor-top">
+            <div class="fish-avatar">🐡</div>
+            <textarea class="post-input" placeholder="What's happening at the campus?" maxlength="280"></textarea>
+          </div>
+
+          <div class="editor-feelings">
+            <span>Feeling (optional):</span>
+            <button type="button" class="mood-btn" data-tag="Happy">😊Happy</button>
+            <button type="button" class="mood-btn" data-tag="Sad">😔Sad</button>
+            <button type="button" class="mood-btn" data-tag="Tired">🫩Tired</button>
+            <button type="button" class="mood-btn" data-tag="Stressed">😟Stressed</button>
+            <button type="button" class="mood-btn" data-tag="Excited">😃Excited</button>
+            <button type="button" class="mood-btn" data-tag="Chill">😎Chill</button>
+          </div>
+
+          <div class="editor-bottom">
+            <label class="anonymous-label">
+              <input type="checkbox" class="anonymous-checkbox" />
+              Post anonymously
+            </label>
+            <button type="button" class="post-btn">Post</button>
+          </div>
+        </div>
+
+          <!--placeholder posts(will replace with JS later)-->
+        <div id="posts-feed">
+
+          <!--post 1 normal user and feelings tag-->
+          <article class="card post-card">
+            <div class="post-header">
+              <div class="fish-avatar">🐠</div>
+              <div class="post-meta">
+                <span class="post-author">James Bond</span>
+                <span class="post-time">12m ago</span>
+              </div>
+              <span class="post-tag">😊Happy</span>
+            </div>
+            <p class="post-content">Finally finished my exercise! Anyone coming for lunch?</p>
+            <div class="post-footer">
+              <button type="button" class="like-btn">♥ 8</button>
+            </div>
+          </article>
+
+          <!--post 2 anonymous with feelings tag-->
+          <article class="card post-card">
+            <div class="post-header">
+              <div class="fish-avatar">🫧</div>
+              <div class="post-meta">
+                <span class="post-author">Anonymous Fish</span>
+                <span class="post-time">1h ago</span>
+              </div>
+              <span class="post-tag">🫩Tired</span>
+            </div>
+            <p class="post-content">Two people in my class just can't keep it shut. I'm pissed😤</p>
+            <div class="post-footer">
+              <button type="button" class="like-btn liked">♥ 24</button>
+            </div>
+          </article>
+
+          <!--post 3 with no feeling tag-->
+          <article class="card post-card">
+            <div class="post-header">
+              <div class="fish-avatar">🐡</div>
+              <div class="post-meta">
+                <span class="post-author">Marry Jane</span>
+                <span class="post-time">3h ago</span>
+              </div>
+            </div>
+            <p class="post-content">Heads up: the appreciation room is actually empty right now.</p>
+            <div class="post-footer">
+              <button type="button" class="like-btn">♥ 15</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+      
+
+    
+      <div>
+        <!--right column-->
+      </div>
+
+    </div>
+  </div>
 
   </div>
  <script src="js/script.js"></script>
