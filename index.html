@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Pond</title>
+  <link rel="stylesheet" href="css/dark.styles.css" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script src="js/script.js"></script>
+ 
 </head>
 <body>
   <header>
@@ -13,11 +14,128 @@
   <div>
     <nav>
     <ul>
-      <li><h4 class="logo">The Pond</h4></li>
+      <li><h4>The Pond</h4></li>
       <li><h4>A place for every school of thought</h4></li>
-      <li><input type="button" class="button" value="+ new post"></li> <!--link, click to open post-->
-    </ul>
+      <li>
+        <img id="msg-bottle" src="assets/message-in-a-bottle.png" alt="Messages"/>     
+        <img id="diver" src="assets/diver.png" alt="profile"/>
+      </li>
     </nav>
+    <div>
+    <!--content-->
+    <div>
+      <!--left column-->
+    </div>
+    <div>
+      <!--center column-->
+    </div>
+    <div>
+      <!--right column-->
+    </div>
+  </div>
+  </div>
+    <div>
+    <!--content-->
+    <div>
+  <main class="pond-workspace">
+  <aside class="left-sidebar" aria-label="Pond sidebar">
+    <div class="left-sidebar-top">
+      <nav class="pond-nav">
+        <a href="#pond" class="pond-nav-item active">
+          <span class="pond-nav-icon" aria-hidden="true">🏠</span>
+          <span>The pond</span>
+        </a>
+        <a href="#my-thoughts" class="pond-nav-item">
+          <span class="pond-nav-icon" aria-hidden="true">💭</span>
+          <span>My thoughts</span>
+        </a>
+      </nav>
+
+      <button type="button" id="shareThoughtBtn" class="share-thought-btn">
+        <span aria-hidden="true">✏️</span>
+        <span>Share a thought</span>
+      </button>
+
+      <section class="your-corner" aria-label="Your little corner">
+        <div class="your-corner-heading">
+          <span>Your little corner</span>
+          <span aria-hidden="true">✨</span>
+        </div>
+
+        <div class="university-box">
+          <div class="university-title">
+            <span class="hi-logo-badge" aria-hidden="true">HI</span>
+            <span>Hyper Island</span>
+          </div>
+          <p class="university-sub">One campus. Many currents.</p>
+          <span class="students-pill">
+            <span aria-hidden="true">🎓</span>
+            <span>Students only</span>
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <div class="left-sidebar-bottom">
+      <div class="pond-vibe-note">
+        <div class="fish-nap" aria-hidden="true">
+          <span class="bubbless">🦈<sup>🫧🐟</sup>🫧</span>
+          <span class="fish-emoji">🐠</span>
+          <span class="fish-zzz">Z<sup>z<sup>z</sup></sup></span>
+        </div>
+        <p class="vibe-quote">“Less noise.<br />More connection.”</p>
+        <p class="vibe-desc">Just thoughts and vibes.<br />No reposts. No pressure.</p>
+        <div class="vibe-links">
+          <a href="#community-care">Community care</a>
+          <span>•</span>
+          <a href="#privacy">Privacy</a>
+        </div>
+      </div>
+
+      <div class="sidebar-controls">
+        <button type="button" class="sidebar-gear-btn" aria-label="Settings">
+          <span aria-hidden="true">⚙️</span>
+          <span>Settings</span>
+        </button>
+        <button type="button" class="sidebar-mode-pill">
+          <span aria-hidden="true">📖</span>
+          <span>Study Mode</span>
+        </button>
+    </div>
+    <div class="ocean" aria-hidden="true">
+      <span class="ocean-people"><h2>°:•.🐠*.•🪸.•:°</h2></span>
+       <span class="river"><h2>﹌﹌﹌﹌﹌﹌﹌﹌</h2></span>
+    </div>
+  </aside>
+</main>
+<div class="studymode-timer" id="studymode-timer">
+  <div class="studymode-display">
+  <header class="studymode-header">
+    <h2>STUDY MODE</h2>
+    <button type="button" id="close-button" aria-label="close">CLOSE⏻</button>
+  </header>
+  <div class="studymode-body">
+    <div class="studymode-input-row">
+    <label for="study-minutes">Minutes:</label> 
+    <input id="study-minutes" type="number" min="1" max="180" value="25"/>
+    </div>
+    <p id="clock-timer">25:00</p>
+    <div class="studymode-actions">
+      <button type="button" id="start-timer-btn">start▶</button>
+      <button type="button" id="pause-timer-btn">pause||</button>
+      <button type="button" id="reset-timer-btn">reset⟳</button>
+    </div>
+  </div>
+ </div>
+</div>
+  </div> 
+    <div>
+      <!--center column-->
+    </div>
+    <div>
+      <!--right column-->
+    </div>
+  </div>
   
     <div>
       <!--content-->
@@ -120,5 +238,8 @@
 
     </div>
   </div>
+
+  </div>
+ <script src="js/script.js"></script>
 </body>
 </html>
