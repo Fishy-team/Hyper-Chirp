@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Pond</title>
   <link rel="stylesheet" href="css/dark.styles.css" />
-  <script src="js/script.js"></script>
+ 
 </head>
 <body>
   <header>
@@ -79,6 +79,7 @@
     <div class="left-sidebar-bottom">
       <div class="pond-vibe-note">
         <div class="fish-nap" aria-hidden="true">
+          <span class="bubbless">🦈<sup>🫧🐟</sup>🫧</span>
           <span class="fish-emoji">🐠</span>
           <span class="fish-zzz">Z<sup>z<sup>z</sup></sup></span>
         </div>
@@ -100,11 +101,34 @@
           <span aria-hidden="true">📖</span>
           <span>Study Mode</span>
         </button>
-      </div>
+    </div>
+    <div class="ocean" aria-hidden="true">
+      <span class="ocean-people"><h2>°:•.🐠*.•🪸.•:°</h2></span>
+       <span class="river"><h2>﹌﹌﹌﹌﹌﹌﹌﹌</h2></span>
     </div>
   </aside>
 </main>
-    </div>
+<div class="studymode-timer" id="studymode-timer">
+  <div class="studymode-display">
+  <header class="studymode-header">
+    <h2>STUDY MODE</h2>
+    <button type="button" id="close-button" aria-label="close">CLOSE⏻</button>
+  </header>
+  <div class="studymode-body">
+    <div class="studymode-input-row">
+    <label for="study-minutes">Minutes:</label> 
+    <input id="study-minutes" type="number" min="1" max="180" value="25"/>
+    </div>
+    <p id="clock-timer">25:00</p>
+    <div class="studymode-actions">
+      <button type="button" id="start-timer-btn">start▶</button>
+      <button type="button" id="pause-timer-btn">pause||</button>
+      <button type="button" id="reset-timer-btn">reset⟳</button>
+    </div>
+  </div>
+ </div>
+</div>
+    </div> 
     <div>
       <!--center column-->
     </div>
@@ -116,5 +140,6 @@
 
 
   </div>
+ <script src="js/script.js"></script>
 </body>
 </html>
