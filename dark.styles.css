@@ -27,7 +27,7 @@
 
 }
 
- ul {
+ nav ul {
     display: flex;
     align-items: center;
     padding: 0rem 2rem;
@@ -41,7 +41,6 @@
     border-bottom-style: groove;
     border-color: var(--color-secondary-border);
 
-   
  }
 
  .button {
@@ -65,3 +64,97 @@
     color: var(--color-text-on-primary);
     font-size: 1rem;
  }
+
+/* This puts the page content and trending panel next to each other. */
+.page-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    max-width: 70rem;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.feed {
+    min-height: 15rem;
+    padding: 1.5rem;
+    color: var(--color-text-on-primary);
+}
+
+.feed h1 {
+    margin-top: 0;
+}
+
+/* This card makes the trending topics easy to spot on the right. */
+.trending-panel {
+    padding: 1.5rem;
+    border: 1px solid var(--color-secondary-border);
+    border-radius: 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.trending-panel h2 {
+    margin-top: 0;
+}
+
+.panel-intro,
+.trending-list p,
+.panel-footer {
+    color: #b8b2ad;
+    font-size: 0.85rem;
+}
+
+.trending-list {
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.trending-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #332a22;
+}
+
+.trending-list li > span {
+    color: var(--color-button);
+    font-weight: bold;
+}
+
+.trending-list h3 {
+    margin: 0;
+    color: var(--color-button);
+    font-size: 1rem;
+}
+
+.trending-list p {
+    margin: 0.3rem 0 0;
+}
+
+.panel-footer {
+    margin-bottom: 0;
+}
+
+/* On narrow screens the trending panel moves below the page content. */
+@media (max-width: 700px) {
+    .page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    nav ul {
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    nav ul li:nth-child(2) {
+        display: none;
+    }
+
+    .search-bar {
+        width: 8rem;
+    }
+}

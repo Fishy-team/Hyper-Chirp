@@ -9,20 +9,68 @@
 </head>
 <body>
   <header>
-  </header>
-  </main>
-  <div>
     <nav>
-    <ul>
-      <li><h4 class="logo">The Pond</h4></li>
-      <li><h4>A place for every school of thought</h4></li>
-      <li><input type="button" class="button" value="+ new post"></li> <!--link, click to open post-->
-      <!-- This search box lets visitors type what they want to find. -->
-      <li><input type="search" class="search-bar" placeholder="Search..." aria-label="Search"></li>
-    </ul>
+      <ul class="top-menu">
+        <li><h4 class="logo">The Pond</h4></li>
+        <li><h4>A place for every school of thought</h4></li>
+        <li><input type="button" class="button" value="+ new post"></li>
+        <!-- This search box lets visitors type what they want to find. -->
+        <li><input type="search" class="search-bar" placeholder="Search..." aria-label="Search"></li>
+      </ul>
     </nav>
-  
+  </header>
 
-  </di>
+  <main class="page-layout">
+    <section class="feed">
+      <h1>Welcome to The Pond</h1>
+      <p>Fresh thoughts are swimming in. Take a look at what is trending.</p>
+    </section>
+
+    <!-- This side panel lists the topics people are talking about most. -->
+    <aside class="trending-panel" aria-labelledby="trending-title">
+      <h2 id="trending-title">Trending at The Pond</h2>
+      <p class="panel-intro">Popular topics in the pond right now</p>
+      <!-- These example topics show how a short trending list can look. -->
+      <ul class="trending-list">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>#CampusLife</h3>
+            <p>2,480 posts</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>#FinalsWeek</h3>
+            <p>1,905 posts</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>#NewMusic</h3>
+            <p>1,230 posts</p>
+          </div>
+        </li>
+        <li>
+          <span>04</span>
+          <div>
+            <h3>#StudyBuddies</h3>
+            <p>986 posts</p>
+          </div>
+        </li>
+        <li>
+          <span>05</span>
+          <div>
+            <h3>#WeekendPlans</h3>
+            <p>754 posts</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="panel-footer">Thanks for swimming by 🐟</p>
+    </aside>
+  </main>
 </body>
 </html>
