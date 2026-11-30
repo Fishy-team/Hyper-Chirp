@@ -68,9 +68,10 @@
 
 /* Editor section */
 .card {
-   background-color: var(--color-border-light);
+   background-color: var(--color-primary);
    border-radius: 1rem;
    padding: 1rem;
+   color: var(--color-text-on-primary);
 }
 
 .editor-box{
@@ -142,6 +143,7 @@ textarea {
    width: 33.75rem; 
    max-width: 100%;
    gap: 1rem;
+   Color: var(--color-text-on-primary);
 }
 
 .post-card {
@@ -202,6 +204,7 @@ textarea {
    padding: 0.15rem 0.30rem;
    font-size: 0.85rem;
    cursor: pointer;
+   color: var(--color-text-on-primary);
 }
 
 .like-btn.liked {
