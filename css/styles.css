@@ -213,3 +213,13 @@ textarea {
    border-color: var(--color-button);
    font-weight: bold;
 }
+
+/*to make left side stay fixed while scrolling*/
+.pond-workspace {
+  align-items: flex-start;  /*stops sidebar from stretching*/
+}
+
+.left-sidebar {
+  position: sticky;    /*pins the sidebar while the feed scrolls*/
+  top: 1.5rem;
+}
