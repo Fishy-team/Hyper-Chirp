@@ -184,9 +184,41 @@
       </div>
     </section>
 
-    <div>
-      <!--right column-->
-    </div>
+    <!-- The right column holds search and popular topics. -->
+    <aside class="right-sidebar">
+      <!-- Visitors can type a word or topic into this search box. -->
+      <label class="screen-reader-only" for="pond-search">Search Pond</label>
+      <input id="pond-search" class="search-bar" type="search" placeholder="Search any post" />
+
+      <!-- This list highlights topics that are popular on the platform. -->
+      <section class="trending-panel" aria-labelledby="trending-title">
+        <h2 id="trending-title">Trending at The Pond</h2>
+        <p class="panel-intro">Popular topics in the pond right now</p>
+
+        <ul class="trending-list">
+          <li>
+            <span>01</span>
+            <div><h3>#CampusLife</h3><p>2,480 posts</p></div>
+          </li>
+          <li>
+            <span>02</span>
+            <div><h3>#FinalsWeek</h3><p>1,905 posts</p></div>
+          </li>
+          <li>
+            <span>03</span>
+            <div><h3>#NewMusic</h3><p>1,230 posts</p></div>
+          </li>
+          <li>
+            <span>04</span>
+            <div><h3>#StudyBuddies</h3><p>986 posts</p></div>
+          </li>
+          <li>
+            <span>05</span>
+            <div><h3>#WeekendPlans</h3><p>754 posts</p></div>
+          </li>
+        </ul>
+      </section>
+    </aside>
   </main>
 
   <div class="studymode-timer" id="studymode-timer">
