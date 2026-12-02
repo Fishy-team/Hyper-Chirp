@@ -8,10 +8,10 @@ export async function fetchRipple() { // fetch or get?
     try {
         const response = await fetch(url())
         if (!response.ok) throw new Error("http",response.status)
-            const ripple = await response.json();
+            const ripples = await response.json();
         // loading(false);
-        renderRipples(ripple)
-        console.log(ripple);
+        renderRipples(ripples)
+        console.log(ripples);
     }
 
     catch(error) {
@@ -19,20 +19,20 @@ export async function fetchRipple() { // fetch or get?
     }
 }
 
-async function likeChirp(id, btn) {
+async function likeRipple(id, btn) {
     try {
         const response = await fetch (`https://hyperchirp.vercel.app/api/chirps/${id}/like`,{
             method:'POST'
         })
         if(!response.ok) throw new Error("http", response.status)
-            const chirp = await response.json();
-        console.log(chirp)
+            const ripple = await response.json();
+        console.log(ripple)
     } catch (error) {
         console.error(error);
     }
 }
 
-function renderRipples(ripple) {
+function renderRipple(ripple) {
     const {author_name, content, likes, id} = ripple;
     const div = document.createElement('div');
     div.innerHTML = `
@@ -42,6 +42,18 @@ function renderRipples(ripple) {
         <button data-id="${id}" class="like-btn">${likes}</button>
         `
         return div;
+
+}
+
+function renderRipples(ripple) {
+    ripple.forEach(ripple => {
+        rippleContainer.appendChild(renderRipple(ripple))
+    });
+    document.querySelectorAll('.like-btn').forEach((btn) => {
+        btn.addEventListener('click',() => {
+           likeRipple(btn.dataset.id, btn);
+        })
+    })
 
 }
 
