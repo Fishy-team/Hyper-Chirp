@@ -13,6 +13,8 @@ profileForm.addEventListener("submit", (event) => {
     
     localStorage.setItem("profileName", name.value)
     formDialog.close();
+    const profileName = document.getElementById('profile-name') 
+    profileName.innerHTML = localStorage.getItem("profileName")
 })
 
 formButton.addEventListener('click', () => {
@@ -28,7 +30,10 @@ loadbtn.addEventListener("click", ()=> {
 })
 
 if(localStorage.getItem("profileName") == null) {
-  formDialog.showModal()
+  formDialog.showModal()  
+} else {
+  const profileName = document.getElementById('profile-name') 
+  profileName.innerHTML = localStorage.getItem("profileName")
 }
 
 
