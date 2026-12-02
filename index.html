@@ -16,7 +16,14 @@
         <li><h4>A place for every school of thought</h4></li>
         <li>
           <img id="msg-bottle" src="assets/message-in-a-bottle.png" alt="Messages"/>     
-          <img id="diver" src="assets/diver.png" alt="profile"/>
+          <button id="profile-form-button"><img id="diver" src="assets/diver.png" alt="profile"/> </button>
+          <dialog id="profile-form-dialog">
+            <form>
+              <label for="name">Display name</label>
+              <input id="display-name" type="text" placeholder="Your name" required name="author_name">
+            </form>
+            <button id="profile-form-close">Close</button>          
+          </dialog>
         </li>
       </ul>
     </nav>
