@@ -18,11 +18,12 @@
           <img id="msg-bottle" src="assets/message-in-a-bottle.png" alt="Messages"/>     
           <button id="profile-form-button"><img id="diver" src="assets/diver.png" alt="profile"/> </button>
           <dialog id="profile-form-dialog">
-            <form>
+            <form id="profile-form">
               <label for="name">Display name</label>
-              <input id="display-name" type="text" placeholder="Your name" required name="author_name">
-            </form>
-            <button id="profile-form-close">Close</button>          
+              <input id="profile-form-display-name" type="text" placeholder="Your name" required name="author_name">
+              <input type="submit" value="save"/>
+              <button id="profile-form-close">Close</button>  
+            </form>        
           </dialog>
         </li>
       </ul>
