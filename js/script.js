@@ -7,6 +7,7 @@ const startbtn= document.getElementById("start-timer-btn");
 const resetbtn= document.getElementById("reset-timer-btn");
 const pausebtn= document.getElementById("pause-timer-btn");
 const closebtn= document.getElementById("close-button");
+
 studymodebtn.addEventListener("click",()=>{
     studymodetimer.classList.toggle("is-open");
 })

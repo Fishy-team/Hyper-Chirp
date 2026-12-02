@@ -48,6 +48,10 @@
  #diver {
    height: 4rem;
    width: 4rem;
+   border-style: solid;
+   border-color: var(--color-secondary-border);
+   border-radius: 3rem;
+
  }
 
 
