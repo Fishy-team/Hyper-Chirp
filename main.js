@@ -1,0 +1,41 @@
+import { fetchRipple } from "./js/fetch";
+// register events, call other scripts from here. 
+
+const loadbtn = document.getElementById("load-data")
+const formButton = document.querySelector('#profile-form-button')
+const formDialog = document.querySelector('#profile-form-dialog')
+const closeButton = document.querySelector("#profile-form-close");
+const profileForm = document.getElementById("profile-form")
+
+profileForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = document.getElementById("profile-form-display-name")
+    
+    localStorage.setItem("profileName", name.value)
+    formDialog.close();
+    const profileName = document.getElementById('profile-name') 
+    profileName.innerHTML = localStorage.getItem("profileName")
+})
+
+formButton.addEventListener('click', () => {
+  formDialog.showModal();
+})
+
+closeButton.addEventListener("click", () => {
+  formDialog.close();
+});
+
+loadbtn.addEventListener("click", ()=> {
+    fetchRipple()
+})
+
+if(localStorage.getItem("profileName") == null) {
+  formDialog.showModal()  
+} else {
+  const profileName = document.getElementById('profile-name') 
+  profileName.innerHTML = localStorage.getItem("profileName")
+}
+
+
+
+
