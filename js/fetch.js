@@ -2,7 +2,7 @@ const url = () => `https://hyperchirp.vercel.app/api/chirps`;
 const postsFeed = document.querySelector('#posts-feed');
 
 //fetch ripples from the API
-async function fetchRipples() {
+export async function fetchRipples() {
   try {
     const response = await fetch(url());
     if (!response.ok) throw new Error("HTTP",response.status);
@@ -45,6 +45,3 @@ function renderRipples(ripples) {
     postsFeed.appendChild(renderRipple(ripple));
   });
 }
-
-//will run when the page is refreshed to show new posts
-fetchRipples();
