@@ -1,4 +1,4 @@
-import { fetchRipple } from "./js/fetch";
+import { fetchRipples } from "./js/fetch.js";
 // register events, call other scripts from here. 
 
 const loadbtn = document.getElementById("load-data")
@@ -26,7 +26,7 @@ closeButton.addEventListener("click", () => {
 });
 
 loadbtn.addEventListener("click", ()=> {
-    fetchRipple()
+    fetchRipples()
 })
 
 if(localStorage.getItem("profileName") == null) {
