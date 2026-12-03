@@ -1,66 +1,47 @@
 const url = () => `https://hyperchirp.vercel.app/api/chirps`;
-const rippleContainer = document.querySelector('.ripples')
-const button = document.querySelector('.load-data')
+const postsFeed = document.querySelector('#posts-feed');
 
-// const loader = document.querySelector('.loader')
+//fetch ripples from the API
+export async function fetchRipples() {
+  try {
+    const response = await fetch(url());
+    if (!response.ok) throw new Error("HTTP",response.status);
+    const ripples = await response.json();
 
-export async function fetchRipple() { // fetch or get?
-    try {
-        const response = await fetch(url())
-        if (!response.ok) throw new Error("http",response.status)
-            const ripples = await response.json();
-        // loading(false);
-        renderRipples(ripples)
-        console.log(ripples);
-    }
-
-    catch(error) {
-        console.log(error);
-    }
-}
-
-async function likeRipple(id, btn) {
-    try {
-        const response = await fetch (`https://hyperchirp.vercel.app/api/chirps/${id}/like`,{
-            method:'POST'
-        })
-        if(!response.ok) throw new Error("http", response.status)
-            const ripple = await response.json();
-        console.log(ripple)
-    } catch (error) {
-        console.error(error);
-    }
+    postsFeed.innerHTML = ''; //this will clear the placeholders when the real posts load
+    renderRipples(ripples);
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 function renderRipple(ripple) {
-    const {author_name, content, likes, id} = ripple;
-    const div = document.createElement('div');
-    div.innerHTML = `
-    <div class = "ripple">
-    <h3>${author_name}</h3>
-        <p>${content}</p>
-        <button data-id="${id}" class="like-btn">${likes}</button>
-        `
-        return div;
+  const { author_name, content, likes, id, sentiment } = ripple;
 
+  const article = document.createElement('article');
+  article.classList.add('card', 'post-card');
+
+  const displayName = author_name || 'Anonymous Fish';
+  const tagHTML = sentiment ? `<span class="post-tag">${sentiment}</span>` : ''; // ? is if and : is else
+
+  article.innerHTML = `
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-author">${displayName}</span>
+      </div>
+      ${tagHTML}
+    </div>
+    <p class="post-content">${content}</p>
+    <div class="post-footer">
+      <button type="button" data-id="${id}" class="like-btn">♥ ${likes ?? 0}</button>
+    </div>
+  `;
+
+  return article;
 }
 
-function renderRipples(ripple) {
-    ripple.forEach(ripple => {
-        rippleContainer.appendChild(renderRipple(ripple))
-    });
-    document.querySelectorAll('.like-btn').forEach((btn) => {
-        btn.addEventListener('click',() => {
-           likeRipple(btn.dataset.id, btn);
-        })
-    })
-
+function renderRipples(ripples) {
+  ripples.forEach((ripple) => {
+    postsFeed.appendChild(renderRipple(ripple));
+  });
 }
-
-function loading(state) {
-    loader.style.opacity = state ? 1 : 0;
-    button.disabled = state;
-    form.disabled = state;
-}
-
-
