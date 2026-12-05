@@ -1,4 +1,4 @@
-import { fetchRipples } from "./js/fetch.js";
+import { fetchRipples, createPost } from "./js/fetch.js";
 // register events, call other scripts from here. 
 
 const loadbtn = document.getElementById("load-data")
@@ -6,6 +6,20 @@ const formButton = document.querySelector('#profile-form-button')
 const formDialog = document.querySelector('#profile-form-dialog')
 const closeButton = document.querySelector("#profile-form-close");
 const profileForm = document.getElementById("profile-form")
+const form = document.querySelector(".editor-box");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const formData = new FormData(form);
+
+  const payload = {
+    author_name: localStorage.getItem("profileName") || "Anonymous Fish",
+    content: formData.get("content"),
+    tag: formData.get("tag"),
+    is_anonymous: formData.has("is_anonymous"),
+  } 
+  createPost(payload);
+});
 
 profileForm.addEventListener("submit", (event) => {
     event.preventDefault();

@@ -1,5 +1,6 @@
 const url = () => `https://hyperchirp.vercel.app/api/chirps`;
 const postsFeed = document.querySelector('#posts-feed');
+const form = document.querySelector(".editor-box");
 
 //fetch ripples from the API
 export async function fetchRipples() {
@@ -45,4 +46,31 @@ function renderRipples(ripples) {
   ripples.forEach((ripple) => {
     postsFeed.appendChild(renderRipple(ripple));
   });
+}
+
+//create posts function
+export async function createPost(payload) {
+    try {
+        const response = await fetch(url(), {
+        method: "POST",
+        headers: {
+         "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(payload)
+});
+      if (response.ok) {
+        const data = await response.json();
+        console.log(data);
+        handleSubmit();
+      }
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function handleSubmit() {
+  form.reset();
+  fetchRipples();
 }
