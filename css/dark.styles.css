@@ -62,18 +62,16 @@
  }
 
  #profile-form-dialog{
-  width: 20vw;
-  height: 10vw;
+  width: 50vw;
+  height: 40vw;
   &[open] {
-    width: 20vw;
-    height: 10vw;
+    width: 60vw;
+    height: 30vw;
     background-color: var(--color-primary);
     border: 0;
     border-radius: 2rem;
     color: var(--color-text-on-primary);
-    text-align: center;
-    
-    
+    text-align: center; 
   }
   &::backdrop {
     
@@ -90,7 +88,37 @@
     border-radius: 1rem;
     
 }
+
+  ul{
+    border-style: none;
+  
+    }
+   
 }
+
+.radio-avatar {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;  
+}
+
+
+
+.radio-avatar-img{
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    height: 6rem;
+    width: 6rem;
+    border-style: solid;
+    border-radius: 3rem;
+    border-color: var(--color-secondary-border);
+    [type=radio]:checked + img {
+    box-shadow: 0 0 5px 3px blue;
+}
+cursor: pointer;
+    }
  
 
 
