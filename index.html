@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>The Pond</title>
   <link rel="stylesheet" href="css/dark.styles.css" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -59,8 +62,7 @@
           <div class="your-corner-heading">
             <span>Your little corner</span>
             <span aria-hidden="true">✨</span>
-          </div>
-
+           </div>          
           <div class="university-box">
             <div class="university-title">
               <span class="hi-logo-badge" aria-hidden="true">HI</span>
@@ -166,7 +168,15 @@
 
       </div>
     </section>
-
+    <section id="draft-page" hidden>
+      <div class="draft-top">
+        <h2><i>Drafts</i></h2>
+        <button type="button" id="close-btn" aria-label="close drafts">✖</button>
+      </div>
+      <textarea id="draft-box" rows="8" placeholder="i'm feeling....." ></textarea>
+      <button type="button" id="savedraft-btn" >Save Draft</button>
+      <div id="saved-drafts"></div>
+    </section>
     <!-- The right column holds search and popular topics. -->
     <aside class="right-sidebar">
       <!-- Visitors can type a word or topic into this search box. -->
