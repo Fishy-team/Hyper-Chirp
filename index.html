@@ -117,10 +117,10 @@
         <h3>For you</h3>
       </div>
 
-      <div class="card editor-box">
+      <form class="card editor-box">
         <div class="editor-top">
-          <div class="fish-avatar">🐡</div>
-          <textarea class="post-input" placeholder="What's happening at the campus?" maxlength="280"></textarea>
+          <div class="fish-avatar"></div>
+          <textarea class="post-input" name="content" placeholder="What's happening at the campus?" maxlength="280" required></textarea>
         </div>
 
         <div class="editor-feelings">
@@ -135,12 +135,12 @@
 
         <div class="editor-bottom">
           <label class="anonymous-label">
-            <input type="checkbox" class="anonymous-checkbox" />
+            <input type="checkbox" name="is_anonymous" class="anonymous-checkbox" />
             Post anonymously
           </label>
-          <button type="button" class="post-btn">Post</button>
+          <button type="submit" class="post-btn">Post</button>
         </div>
-      </div>
+      </form>
 
         <!--placeholder posts(will replace with JS later)-->
       <div id="posts-feed" class="ripples">

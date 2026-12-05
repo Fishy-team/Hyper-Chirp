@@ -26,6 +26,7 @@ function renderRipple(ripple) {
 
   article.innerHTML = `
     <div class="post-header">
+      <div class="fish-avatar"></div>
       <div class="post-meta">
         <span class="post-author">${displayName}</span>
       </div>
