@@ -36,6 +36,13 @@
     color: var(--color-text-on-primary);
     border-bottom-style: groove;
     border-color: var(--color-secondary-border);
+    
+ }
+
+ #stinky-fish {
+  height: 3rem;
+   width: 5rem;
+   
  }
 
  #msg-bottle {
