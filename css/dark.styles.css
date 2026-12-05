@@ -104,7 +104,6 @@
 }
 
 
-
 .radio-avatar-img{
     position: relative;
     display: flex;
@@ -115,12 +114,19 @@
     border-radius: 3rem;
     border-color: var(--color-secondary-border);
     [type=radio]:checked + img {
-    box-shadow: 0 0 5px 3px blue;
-}
-cursor: pointer;
+      border-radius:50%;
+      box-shadow:
+      
+		15px 0 0 0 rgba(255,0,0,0.5) inset,
+		0 15px 0 0 rgba(252,150,0,0.5) inset,
+		-15px 0 0 0 rgba(0,255,0,0.5) inset,
+		0 -15px 0 0 rgba(0,150,255,0.5) inset;
     }
- 
 
+    
+    cursor: pointer;
+
+}
 
  .button {
     padding: 1rem;
