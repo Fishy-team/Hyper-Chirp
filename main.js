@@ -25,9 +25,18 @@ closeButton.addEventListener("click", () => {
   formDialog.close();
 });
 
-loadbtn.addEventListener("click", ()=> {
+// initial load after 0 millis
+let delay = 0;
+(function loop() {
+  setTimeout(() => {
+    // next load after x millis
+    delay = 5000
     fetchRipples()
-})
+
+    loop();
+  }, delay);
+})();
+
 
 if(localStorage.getItem("profileName") == null) {
   formDialog.showModal()  
