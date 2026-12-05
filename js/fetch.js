@@ -45,3 +45,25 @@ function renderRipples(ripples) {
     postsFeed.appendChild(renderRipple(ripple));
   });
 }
+
+async function Likeripples(id,btn){
+  if(btn.disabled) return;
+  btn.disabled = true;
+  try{
+    const response = await fetch(`${url()}/${id}/like`,{method:`POST`});
+    if(!response.ok) throw new Error("HTTP",response.status);
+    const ripple= await response.json();
+    btn.textContent= `❤️${ripple.likes}`;
+
+  }catch(error){
+    btn.textContent=`could not like, try again!`;
+    console.error(error);
+  }finally{
+    btn.disabled=false;
+  }
+}
+postsFeed.addEventListener('click',(e)=>{
+  const Likebtn= e.target.closest('.like-btn');
+  if(!Likebtn) return;
+  Likeripples(Likebtn.dataset.id,Likebtn);
+})
