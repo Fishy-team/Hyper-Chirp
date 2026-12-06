@@ -52,13 +52,26 @@
 
  }
 
- #diver {
+ #profile-form-button {
+  background-color: transparent;
+  border-style:none
+ }
+
+ #user-avatar  {
    height: 4rem;
    width: 4rem;
+   background-color: transparent;
    border-style: solid;
    border-color: var(--color-secondary-border);
    border-radius: 3rem;
+ }
 
+ .post-avatar{
+   width: 2.5rem;
+   height: 2.5rem;
+   border-style: solid;
+   border-color: var(--color-secondary-border);
+   border-radius: 3rem;
  }
 
  #profile-form-dialog{
