@@ -17,14 +17,16 @@ export async function fetchRipples() {
 }
 
 function renderRipple(ripple) {
-  const { author_name, content, likes, id, sentiment, is_anonymous } = ripple;
+  const { author_name, content, likes, id, sentiment, tag, is_anonymous } = ripple;
 
   const article = document.createElement('article');
   article.classList.add('card', 'post-card');
 
-  //used AI here: so if the post is anonymous,shows 'Anonymous Fish'.Otherwise,shows the author's name and if they don't have one,falls back to 'Anonymous Fish'.
-  const displayName = is_anonymous ? "Anonymous Fish" : (author_name || "Anonymous Fish"); ;
-  const tagHTML = sentiment ? `<span class="post-tag">${sentiment}</span>` : ''; // ? is if and : is else
+  //used AI here: anonymous fish was not working after so many tries
+  //so now if the post is anonymous,it shows 'Anonymous Fish'.Otherwise shows the author's name and if they don't have one,falls back to 'Anonymous Fish'.
+  const displayName = is_anonymous ? "Anonymous Fish" : (author_name || "Anonymous Fish"); 
+  const activeTag = tag || sentiment; //if tag is not there, use sentiment
+  const tagHTML = activeTag ? `<span class="post-tag">${activeTag}</span>` : ''; // ? is if and : is else
 
   article.innerHTML = `
     <div class="post-header">
