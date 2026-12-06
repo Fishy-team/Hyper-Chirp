@@ -1,4 +1,4 @@
-import { fetchRipples } from "./js/fetch.js";
+import { fetchRipples, createPost } from "./js/fetch.js";
 // register events, call other scripts from here. 
 
 const loadbtn = document.getElementById("load-data")
@@ -6,6 +6,40 @@ const formButton = document.querySelector('#profile-form-button')
 const formDialog = document.querySelector('#profile-form-dialog')
 const closeButton = document.querySelector("#profile-form-close");
 const profileForm = document.getElementById("profile-form")
+const form = document.querySelector(".editor-box");
+let selectedTag= "";
+const moodButtons = document.querySelectorAll(".mood-btn");
+
+//mood/tag selection (used AI here: not directly for the code but to understand the logic of selecting/unselecting tags when clicking on the buttons)
+  moodButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (selectedTag === button.dataset.tag) {
+        //clicking twice on same button, unselects it
+        selectedTag = "";
+        button.classList.remove("active");
+      } else {
+        //removes active from all buttons,then highlights the clicked one
+        moodButtons.forEach((btn) => btn.classList.remove("active"));
+        selectedTag = button.dataset.tag;
+        button.classList.add("active");
+      }
+    });
+  });
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const formData = new FormData(form);
+
+  const payload = {
+    author_name: localStorage.getItem("profileName") || "Anonymous Fish",
+    content: formData.get("content"),
+    tag: selectedTag || null,
+    is_anonymous: formData.has("is_anonymous"),
+  } 
+  createPost(payload);
+  selectedTag = "";   //resets the selected tag after submit
+  moodButtons.forEach((btn) => btn.classList.remove("active")); //removes active from all buttons after submit
+});
 
 profileForm.addEventListener("submit", (event) => {
     event.preventDefault();
