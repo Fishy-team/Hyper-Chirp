@@ -96,8 +96,7 @@ export async function likeRipple(id,btn){
     btn.textContent= `❤️${ripple.likes}`;
      likeids.add(String(id));
     btn.classList.add('is-liked');
-    const ripple = await response.json();
-    btn.textContent = `❤️${ripple.likes}`;
+    
 
   } catch(error) {
     btn.textContent = `could not like, try again!`;
@@ -106,3 +105,8 @@ export async function likeRipple(id,btn){
     btn.disabled = false;
   }
 }
+postsFeed.addEventListener("click", (e) => {
+  const likeBtn = e.target.closest(".like-btn");
+  if (!likeBtn) return;
+  likeRipple(likeBtn.dataset.id, likeBtn);
+});
