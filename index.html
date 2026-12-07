@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>The Pond</title>
   <link rel="stylesheet" href="css/dark.styles.css" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -12,11 +15,60 @@
   <header>
     <nav>
       <ul>
-        <li><h4>The Pond</h4></li>
+        <li><img id="stinky-fish" src="assets/stinky fish.png" alt="stinky fish"/></li>
+          <li><h4>The Pond</h4></li>
         <li><h4>A place for every school of thought</h4></li>
+        <li>          
+          <div id="profile-name"></div>
+        </li>
         <li>
           <img id="msg-bottle" src="assets/message-in-a-bottle.png" alt="Messages"/>     
-          <img id="diver" src="assets/diver.png" alt="profile"/>
+          <button id="profile-form-button"><img id="user-avatar" src="assets/octopus.png" alt="profile"/> </button>
+          <dialog id="profile-form-dialog">
+            <form id="profile-form">
+              <ul id="profile-img-list">
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish1" value="assets/crab.png" class="radio-avatar"/>
+                    <img src="assets/crab.png" alt="crab"/> 
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish2" value="assets/seahorse.png" class="radio-avatar"/>
+                    <img src="assets/seahorse.png" alt="seahorse"/>
+                  </label></li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish3" value="assets/danger.png" class="radio-avatar"/>
+                    <img src="assets/danger.png" alt="shark"/>
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish4" value="assets/moray-eel.png" class="radio-avatar"/>
+                    <img src="assets/moray-eel.png" alt="shark"/>
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish5" value="assets/whale.png" class="radio-avatar"/>
+                    <img src="assets/whale.png" alt="whale"/>
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish6" value="assets/diver.png" class="radio-avatar"/>
+                    <img src="assets/diver.png" class="profile-img" alt="diver"/>
+                  </label>
+                </li>
+              </ul>
+              <label for="name">Display name</label>
+              <input id="profile-form-display-name" type="text" placeholder="Your name" required name="author_name">
+              <input type="submit" value="save"/>
+              <button id="profile-form-close">Close</button>  
+            </form>        
+          </dialog>
         </li>
       </ul>
     </nav>
@@ -35,21 +87,20 @@
           </a>
           <a href="#my-thoughts" class="pond-nav-item">
             <span class="pond-nav-icon" aria-hidden="true">💭</span>
-            <span>My thoughts</span>
+            <span>My Thoughts</span>
           </a>
         </nav>
 
         <button type="button" id="shareThoughtBtn" class="share-thought-btn">
           <span aria-hidden="true">✏️</span>
-          <span>Share a thought</span>
+          <span>Share a Thought</span>
         </button>
 
         <section class="your-corner" aria-label="Your little corner">
           <div class="your-corner-heading">
-            <span>Your little corner</span>
+          <span><i>Your little corner</i></span>
             <span aria-hidden="true">✨</span>
-          </div>
-
+           </div>          
           <div class="university-box">
             <div class="university-title">
               <span class="hi-logo-badge" aria-hidden="true">HI</span>
@@ -103,13 +154,15 @@
 
       <div class="foryou">
         <!--For you box-->
-        <h3>For you</h3>
+        <h3>🌊 Around the Pond</h3>
       </div>
 
-      <div class="card editor-box">
+      <form class="card editor-box">
         <div class="editor-top">
-          <div class="fish-avatar">🐡</div>
-          <textarea class="post-input" placeholder="What's happening at the campus?" maxlength="280"></textarea>
+          <div class="fish-avatar">
+            <img id="post-form-avatar" class="post-avatar" src="assets/octopus.png" alt="profile"/>
+          </div>
+          <textarea class="post-input" name="content" placeholder="What's happening at the campus?" maxlength="280" required></textarea>
         </div>
 
         <div class="editor-feelings">
@@ -124,27 +177,28 @@
 
         <div class="editor-bottom">
           <label class="anonymous-label">
-            <input type="checkbox" class="anonymous-checkbox" />
+            <input type="checkbox" name="is_anonymous" class="anonymous-checkbox" />
             Post anonymously
           </label>
-          <button type="button" class="post-btn">Post</button>
+          <button type="submit" class="post-btn">Post</button>
         </div>
-      </div>
+      </form>
 
         <!--placeholder posts(will replace with JS later)-->
-      <div id="posts-feed">
+      <div id="posts-feed" class="ripples">
+        <button id="load-data" class="load-data">load chirps</button>
 
         <!--post 1 normal user and feelings tag-->
-        <article class="card post-card">
+        <article class="card post-card" class="ripple">
           <div class="post-header">
             <div class="fish-avatar">🐠</div>
             <div class="post-meta">
-              <span class="post-author">James Bond</span>
-              <span class="post-time">12m ago</span>
+              <span class="post-author"></span>
+              <span class="post-time"></span>
             </div>
-            <span class="post-tag">😊Happy</span>
+            <span class="post-tag"></span>
           </div>
-          <p class="post-content">Finally finished my exercise! Anyone coming for lunch?</p>
+          <p class="post-content"></p>
           <div class="post-footer">
             <button type="button" class="like-btn">♥ 8</button>
           </div>
@@ -166,40 +220,19 @@
           </div>
         </article>
 
-        <!--post 2 anonymous with feelings tag-->
-        <article class="card post-card">
-          <div class="post-header">
-            <div class="fish-avatar">🫧</div>
-            <div class="post-meta">
-              <span class="post-author">Anonymous Fish</span>
-              <span class="post-time">1h ago</span>
-            </div>
-            <span class="post-tag">🫩Tired</span>
-          </div>
-          <p class="post-content">Two people in my class just can't keep it shut. I'm pissed😤</p>
-          <div class="post-footer">
-            <button type="button" class="like-btn liked">♥ 24</button>
-          </div>
-        </article>
-
-        <!--post 3 with no feeling tag-->
-        <article class="card post-card">
-          <div class="post-header">
-            <div class="fish-avatar">🐡</div>
-            <div class="post-meta">
-              <span class="post-author">Marry Jane</span>
-              <span class="post-time">3h ago</span>
-            </div>
-          </div>
-          <p class="post-content">Heads up: the appreciation room is actually empty right now.</p>
-          <div class="post-footer">
-            <button type="button" class="like-btn">♥ 15</button>
-          </div>
-        </article>
+        <!-- post 2 anonymous with feelings tag-->
 
       </div>
     </section>
-
+    <section id="draft-page" hidden>
+      <div class="draft-top">
+        <h2><i>Drafts</i></h2>
+        <button type="button" id="close-btn" aria-label="close drafts">✖</button>
+      </div>
+      <textarea id="draft-box" rows="8" placeholder="i'm feeling....." ></textarea>
+      <button type="button" id="savedraft-btn" >Save Draft</button>
+      <div id="saved-drafts"></div>
+    </section>
     <!-- The right column holds search and popular topics. -->
     <aside class="right-sidebar">
       <!-- Visitors can type a word or topic into this search box. -->
@@ -259,7 +292,7 @@
       </div>
     </div>
   </div>
-
- <script src="js/script.js"></script>
+<script type="module" src="./main.js"></script>
+<script type="module" src="./js/script.js"></script>
 </body>
 </html>

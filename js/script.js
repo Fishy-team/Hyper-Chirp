@@ -7,6 +7,8 @@ const startbtn= document.getElementById("start-timer-btn");
 const resetbtn= document.getElementById("reset-timer-btn");
 const pausebtn= document.getElementById("pause-timer-btn");
 const closebtn= document.getElementById("close-button");
+const editForm = document.querySelector(".editor-box");
+
 studymodebtn.addEventListener("click",()=>{
     studymodetimer.classList.toggle("is-open");
 })
@@ -113,3 +115,69 @@ function searchPond() {
 
 // Update the posts, trends, and preview every time someone types.
 searchBox.addEventListener("input", searchPond);
+
+const thoughtsLink = document.querySelector('a[href="#my-thoughts"]');
+const feedSection = document.querySelector(".feed-column");
+const draftPage = document.getElementById("draft-page");
+const closeBtn = document.getElementById("close-btn");
+const draftBox = document.getElementById("draft-box");
+const saveDraftBtn = document.getElementById("savedraft-btn");
+const savedDraftsContainer = document.getElementById("saved-drafts");
+
+const DRAFTS_KEY = "pond_drafts";
+
+// Open Drafts page
+thoughtsLink.addEventListener("click", (e) => {
+  e.preventDefault();
+  feedSection.style.display = "none";
+  draftPage.hidden = false;
+  thoughtsLink.classList.add("active");
+});
+
+// Close Drafts page with cross button
+closeBtn.addEventListener("click", () => {
+  draftPage.hidden = true;
+  feedSection.style.display = "";
+  thoughtsLink.classList.remove("active");
+});
+
+function loadDrafts() {
+  return JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]");
+}
+
+function saveDrafts(drafts) {
+  localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+}
+
+function renderDrafts() {
+  const drafts = loadDrafts();
+  savedDraftsContainer.innerHTML = "";
+
+  drafts.forEach((draft) => {
+    const item = document.createElement("div");
+    item.className = "saved-draft-item";
+    item.textContent = draft.text;
+    savedDraftsContainer.appendChild(item);
+  });
+}
+
+saveDraftBtn.addEventListener("click", () => {
+  const text = draftBox.value.trim();
+  if (!text) return;
+
+  const drafts = loadDrafts();
+  drafts.unshift({ id: Date.now(), text });
+  saveDrafts(drafts);
+
+  draftBox.value = "";
+  renderDrafts();
+});
+
+renderDrafts();
+
+//unfocus the submit button after posting so the editorbox goes back to normal size
+if (editForm) {
+  editForm.addEventListener("submit", () => {
+    document.activeElement?.blur();
+  });
+}
