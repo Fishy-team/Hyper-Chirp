@@ -8,10 +8,10 @@
     --color-secondary-border: #FFA844;
 
  }
-.pond-workspace,#draft-page{
+.pond-workspace, #draft-page{
   font-family:'Plus Jakarta Sans',sans-serif;
 }
-.Vibe-quote,.vibe-desc,.vibe-links,.university-title,.university-sub,.students-pill{
+.Vibe-quote, .vibe-desc, .vibe-links, .university-title, .university-sub, .students-pill {
   font-family:'fruances',sans-serif;
 }
  body {
@@ -21,13 +21,7 @@
     
  }
 
-    
- nav {
-    
-    position: sticky;
- }
-
- ul {
+ #nav-bar {
     display: flex;
     align-items: center;
     padding: 0rem 2rem;
@@ -79,16 +73,18 @@
  }
 
  #profile-form-dialog{
-  width: 50vw;
-  height: 40vw;
+  width: 60vw;
+  height: 20vw;
+  
   &[open] {
     width: 60vw;
-    height: 30vw;
+    height: 20vw;
     background-color: var(--color-primary);
     border: 0;
     border-radius: 2rem;
     color: var(--color-text-on-primary);
-    text-align: center; 
+    
+    
   }
   &::backdrop {
     
@@ -96,6 +92,24 @@
 
   }
   
+  #profile-form {
+    display: grid;
+    grid-template-columns: repeat( 4, 1fr);
+    
+    
+    #profile-img-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin: 2rem;
+
+    }
+
+    #profile-form-name {
+      align-items: center;
+      padding: 3rem;
+    }
+  }
 
   input {
     background-color: #f3f0ed;
@@ -105,11 +119,6 @@
     border-radius: 1rem;
     
 }
-
-  ul{
-    border-style: none;
-  
-    }
    
 }
 
@@ -139,10 +148,7 @@
 		-15px 0 0 0 rgba(0,255,0,0.5) inset,
 		0 -15px 0 0 rgba(0,150,255,0.5) inset;
     }
-
-    
     cursor: pointer;
-
 }
 
  .button {

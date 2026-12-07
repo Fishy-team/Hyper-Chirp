@@ -10,35 +10,8 @@
  }
 
 
- body {
-    width: 100%;
-    margin: 0;
-    background-color: var(--color-background);
-    
- }
 
-    
- nav {
-    
-    position: sticky;
- }
 
- ul {
-    display: flex;
-    align-items: center;
-    padding: 0rem 2rem;
-    justify-content: space-between;
-    list-style: none;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    height: 6rem;
-    margin-top: 0;
-    background-color: var(--color-primary);
-    color: var(--color-text-on-primary);
-    border-bottom-style: groove;
-    border-color: var(--color-secondary-border);
-
-   
- }
 
 /*---Feed/Posts section---*/
 
