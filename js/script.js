@@ -55,3 +55,61 @@ resetbtn.addEventListener("click", ()=>{
     totalseconds=Number(studyminutes.value)*60;
     clockdisplay();
 });
+
+// Get the search box, results preview, posts, and trending topics.
+const searchBox = document.getElementById("pond-search");
+const searchPreview = document.getElementById("search-preview");
+
+// Find posts and trends that contain the words typed into search.
+function searchPond() {
+    const searchText = searchBox.value.trim().toLowerCase();
+    const posts = document.querySelectorAll(".post-card");
+    const trends = document.querySelectorAll(".trending-list li");
+    let matchingPosts = 0;
+    let matchingTrends = [];
+
+    // Post text includes its feeling tag, so "happy" and "sad" work too.
+    posts.forEach((post) => {
+        const matches = post.textContent.toLowerCase().includes(searchText);
+        post.hidden = !matches;
+
+        if (matches) {
+            matchingPosts += 1;
+        }
+    });
+
+    // Hide trends that do not match and remember the ones that do.
+    trends.forEach((trend) => {
+        const matches = trend.textContent.toLowerCase().includes(searchText);
+        trend.hidden = !matches;
+
+        if (matches) {
+            matchingTrends.push(trend.querySelector("h3").textContent);
+        }
+    });
+
+    // Start with an empty preview, then fill it with the matching results.
+    searchPreview.textContent = "";
+    searchPreview.hidden = searchText === "";
+
+    if (searchText === "") {
+        return;
+    }
+
+    const postResult = document.createElement("p");
+    postResult.textContent = matchingPosts + " matching post(s)";
+    searchPreview.appendChild(postResult);
+
+    if (matchingTrends.length > 0) {
+        const trendResult = document.createElement("p");
+        trendResult.textContent = "Trending: " + matchingTrends.join(", ");
+        searchPreview.appendChild(trendResult);
+    } else {
+        const noTrendResult = document.createElement("p");
+        noTrendResult.textContent = "No matching trends.";
+        searchPreview.appendChild(noTrendResult);
+    }
+}
+
+// Update the posts, trends, and preview every time someone types.
+searchBox.addEventListener("input", searchPond);
