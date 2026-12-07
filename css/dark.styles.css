@@ -8,8 +8,12 @@
     --color-secondary-border: #FFA844;
 
  }
-
-
+.pond-workspace,#draft-page{
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.Vibe-quote,.vibe-desc,.vibe-links,.university-title,.university-sub,.students-pill{
+  font-family:'fruances',sans-serif;
+}
  body {
     width: 100%;
     margin: 0;
@@ -32,7 +36,7 @@
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     height: 6rem;
     margin-top: 0;
-    background-color: var(--color-primary);
+    background-color: #380835;
     color: var(--color-text-on-primary);
     border-bottom-style: groove;
     border-color: var(--color-secondary-border);
