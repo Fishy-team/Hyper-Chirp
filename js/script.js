@@ -7,6 +7,7 @@ const startbtn= document.getElementById("start-timer-btn");
 const resetbtn= document.getElementById("reset-timer-btn");
 const pausebtn= document.getElementById("pause-timer-btn");
 const closebtn= document.getElementById("close-button");
+const editForm = document.querySelector(".editor-box");
 
 studymodebtn.addEventListener("click",()=>{
     studymodetimer.classList.toggle("is-open");
@@ -115,3 +116,10 @@ saveDraftBtn.addEventListener("click", () => {
 });
 
 renderDrafts();
+
+//unfocus the submit button after posting so the editorbox goes back to normal size
+if (editForm) {
+  editForm.addEventListener("submit", () => {
+    document.activeElement?.blur();
+  });
+}
