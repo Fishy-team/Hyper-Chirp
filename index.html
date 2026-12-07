@@ -241,33 +241,13 @@
       <!-- Search results appear here while someone types. -->
       <div id="search-preview" class="search-preview" aria-live="polite" hidden></div>
 
-      <!-- This list highlights topics that are popular on the platform. -->
+      <!-- This list is filled with the most common post emotions. -->
       <section class="trending-panel" aria-labelledby="trending-title">
-        <h2 id="trending-title">Trending at The Pond</h2>
-        <p class="panel-intro">Popular topics in the pond right now</p>
+        <h2 id="trending-title">Trending Emotions at the Pond</h2>
+        <p class="panel-intro">Feelings in posts right now</p>
 
-        <ul class="trending-list">
-          <li>
-            <span>01</span>
-            <div><h3>#CampusLife</h3><p>2,480 posts</p></div>
-          </li>
-          <li>
-            <span>02</span>
-            <div><h3>#FinalsWeek</h3><p>1,905 posts</p></div>
-          </li>
-          <li>
-            <span>03</span>
-            <div><h3>#NewMusic</h3><p>1,230 posts</p></div>
-          </li>
-          <li>
-            <span>04</span>
-            <div><h3>#StudyBuddies</h3><p>986 posts</p></div>
-          </li>
-          <li>
-            <span>05</span>
-            <div><h3>#WeekendPlans</h3><p>754 posts</p></div>
-          </li>
-        </ul>
+        <ul class="trending-list" id="trending-list"></ul>
+        <p id="no-trending-emotions" hidden>No emotions have been posted yet.</p>
       </section>
     </aside>
   </main>

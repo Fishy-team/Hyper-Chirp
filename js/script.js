@@ -61,6 +61,57 @@ resetbtn.addEventListener("click", ()=>{
 // Get the search box, results preview, posts, and trending topics.
 const searchBox = document.getElementById("pond-search");
 const searchPreview = document.getElementById("search-preview");
+const trendingList = document.getElementById("trending-list");
+const noTrendingEmotions = document.getElementById("no-trending-emotions");
+
+// These are the feelings people can add to a post.
+const emotions = ["Happy", "Sad", "Tired", "Stressed", "Excited", "Chill"];
+
+// Count how many posts use each feeling, then show the most common first.
+function updateTrendingEmotions() {
+    const posts = document.querySelectorAll(".post-card");
+    const emotionCounts = [];
+
+    emotions.forEach((emotion) => {
+        let count = 0;
+
+        posts.forEach((post) => {
+            const postTag = post.querySelector(".post-tag");
+
+            if (postTag && postTag.textContent.toLowerCase().includes(emotion.toLowerCase())) {
+                count += 1;
+            }
+        });
+
+        if (count > 0) {
+            emotionCounts.push({ name: emotion, count: count });
+        }
+    });
+
+    emotionCounts.sort((first, second) => second.count - first.count);
+    trendingList.textContent = "";
+
+    // Add each emotion and its post count to the trending list.
+    emotionCounts.forEach((emotion, index) => {
+        const item = document.createElement("li");
+        const number = document.createElement("span");
+        const details = document.createElement("div");
+        const name = document.createElement("h3");
+        const postCount = document.createElement("p");
+
+        number.textContent = String(index + 1).padStart(2, "0");
+        name.textContent = emotion.name;
+        postCount.textContent = emotion.count + " posts";
+
+        details.appendChild(name);
+        details.appendChild(postCount);
+        item.appendChild(number);
+        item.appendChild(details);
+        trendingList.appendChild(item);
+    });
+
+    noTrendingEmotions.hidden = emotionCounts.length > 0;
+}
 
 // Find posts and trends that contain the words typed into search.
 function searchPond() {
@@ -82,7 +133,7 @@ function searchPond() {
 
     // Hide trends that do not match and remember the ones that do.
     trends.forEach((trend) => {
-        const matches = trend.textContent.toLowerCase().includes(searchText);
+        const matches = trend.querySelector("h3").textContent.toLowerCase().includes(searchText);
         trend.hidden = !matches;
 
         if (matches) {
@@ -115,6 +166,13 @@ function searchPond() {
 
 // Update the posts, trends, and preview every time someone types.
 searchBox.addEventListener("input", searchPond);
+
+// Fill the list on page load and update it whenever fresh posts arrive.
+updateTrendingEmotions();
+document.addEventListener("postsLoaded", () => {
+    updateTrendingEmotions();
+    searchPond();
+});
 
 const thoughtsLink = document.querySelector('a[href="#my-thoughts"]');
 const feedSection = document.querySelector(".feed-column");

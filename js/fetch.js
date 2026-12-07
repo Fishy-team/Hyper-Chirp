@@ -12,6 +12,8 @@ export async function fetchRipples() {
 
     postsFeed.innerHTML = ''; //this will clear the placeholders when the real posts load
     renderRipples(ripples);
+    // Let the page update its trending emotion counts after posts load.
+    document.dispatchEvent(new Event("postsLoaded"));
   } catch (error) {
     console.error(error);
   }
