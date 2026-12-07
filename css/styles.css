@@ -167,6 +167,11 @@ textarea {
    overflow-wrap: break-word;
 }
 
+/* Keep hidden posts hidden even though post cards use flexbox. */
+.post-card[hidden] {
+   display: none;
+}
+
 .post-header {
    display: flex;
    align-items: center;
@@ -283,6 +288,26 @@ textarea {
   background-color: #1b1918;
   color: var(--color-text-on-primary);
   font-size: 0.9rem;
+}
+
+/* This small panel shows search results below the search box. */
+.search-preview {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  background-color: #1b1918;
+  color: var(--color-text-on-primary);
+}
+
+.search-preview p {
+  margin: 0.35rem 0;
+  font-size: 0.85rem;
+}
+
+/* Hide a trend when it does not match the search. */
+.trending-list li[hidden],
+.search-preview[hidden] {
+  display: none;
 }
 
 .trending-panel {
