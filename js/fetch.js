@@ -1,5 +1,6 @@
 const url = () => `https://hyperchirp.vercel.app/api/chirps`;
 const postsFeed = document.querySelector('#posts-feed');
+ const likeids = new Set();   //for having a tracker of liked posts
 const form = document.querySelector(".editor-box");
 
 //fetch ripples from the API
@@ -21,6 +22,8 @@ function renderRipple(ripple) {
 
   const article = document.createElement('article');
   article.classList.add('card', 'post-card');
+  const isliked = likeids.has(String(id));
+  const heartSign = isliked ? '❤️' : '♡';
 
   //used AI here: anonymous fish was not working after so many tries
   //so now if the post is anonymous,it shows 'Anonymous Fish'.Otherwise shows the author's name and if they don't have one,falls back to 'Anonymous Fish'.
@@ -41,7 +44,7 @@ function renderRipple(ripple) {
     </div>
     <p class="post-content">${content}</p>
     <div class="post-footer">
-      <button type="button" data-id="${id}" class="like-btn">♥ ${likes ?? 0}</button>
+      <button type="button" data-id="${id}" class="like-btn ${isliked ? 'is-liked' : ''}">${heartSign} ${likes ?? 0}</button>
     </div>
   `;
 
@@ -87,6 +90,10 @@ export async function likeRipple(id,btn){
   try {
     const response = await fetch(`${url()}/${id}/like`,{method:`POST`});
     if(!response.ok) throw new Error("HTTP",response.status);
+    const ripple= await response.json();
+    btn.textContent= `❤️${ripple.likes}`;
+     likeids.add(String(id));
+    btn.classList.add('is-liked');
     const ripple = await response.json();
     btn.textContent = `❤️${ripple.likes}`;
 
