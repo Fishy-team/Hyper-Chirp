@@ -194,8 +194,9 @@ textarea {
    font-size: 0.75rem;
    padding: 0.25rem 0.65rem;
    border-radius: 1rem;
-   border: 0.0625rem solid var(--color-secondary-border);
    font-weight: 600;
+   background-color: var(--color-text-on-primary);
+   color: var(--color-primary);
 }
 
 .post-content {
