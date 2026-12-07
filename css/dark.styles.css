@@ -36,7 +36,7 @@
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     height: 6rem;
     margin-top: 0;
-    background-color: #380835;
+    background-color: var(--color-primary);
     color: var(--color-text-on-primary);
     border-bottom-style: groove;
     border-color: var(--color-secondary-border);

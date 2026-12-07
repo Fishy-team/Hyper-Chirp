@@ -1,5 +1,6 @@
 const url = () => `https://hyperchirp.vercel.app/api/chirps`;
 const postsFeed = document.querySelector('#posts-feed');
+ const likeids = new Set();   //for having a tracker of liked posts
 
 //fetch ripples from the API
 export async function fetchRipples() {
@@ -20,6 +21,8 @@ function renderRipple(ripple) {
 
   const article = document.createElement('article');
   article.classList.add('card', 'post-card');
+  const isliked = likeids.has(String(id));
+  const heartSign = isliked ? '❤️' : '♡';
 
   const displayName = author_name || 'Anonymous Fish';
   const tagHTML = sentiment ? `<span class="post-tag">${sentiment}</span>` : ''; // ? is if and : is else
@@ -33,7 +36,7 @@ function renderRipple(ripple) {
     </div>
     <p class="post-content">${content}</p>
     <div class="post-footer">
-      <button type="button" data-id="${id}" class="like-btn">♥ ${likes ?? 0}</button>
+      <button type="button" data-id="${id}" class="like-btn ${isliked ? 'is-liked' : ''}">${heartSign} ${likes ?? 0}</button>
     </div>
   `;
 
@@ -54,6 +57,8 @@ async function Likeripples(id,btn){
     if(!response.ok) throw new Error("HTTP",response.status);
     const ripple= await response.json();
     btn.textContent= `❤️${ripple.likes}`;
+     likeids.add(String(id));
+    btn.classList.add('is-liked');
 
   }catch(error){
     btn.textContent=`could not like, try again!`;
