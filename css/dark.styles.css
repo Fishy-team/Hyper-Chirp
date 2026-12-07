@@ -40,6 +40,13 @@
     color: var(--color-text-on-primary);
     border-bottom-style: groove;
     border-color: var(--color-secondary-border);
+    
+ }
+
+ #stinky-fish {
+  height: 3rem;
+   width: 5rem;
+   
  }
 
  #msg-bottle {
@@ -49,28 +56,39 @@
 
  }
 
- #diver {
+ #profile-form-button {
+  background-color: transparent;
+  border-style:none
+ }
+
+ #user-avatar  {
    height: 4rem;
    width: 4rem;
+   background-color: transparent;
    border-style: solid;
    border-color: var(--color-secondary-border);
    border-radius: 3rem;
+ }
 
+ .post-avatar{
+   width: 2.5rem;
+   height: 2.5rem;
+   border-style: solid;
+   border-color: var(--color-secondary-border);
+   border-radius: 3rem;
  }
 
  #profile-form-dialog{
-  width: 20vw;
-  height: 10vw;
+  width: 50vw;
+  height: 40vw;
   &[open] {
-    width: 20vw;
-    height: 10vw;
+    width: 60vw;
+    height: 30vw;
     background-color: var(--color-primary);
     border: 0;
     border-radius: 2rem;
     color: var(--color-text-on-primary);
-    text-align: center;
-    
-    
+    text-align: center; 
   }
   &::backdrop {
     
@@ -87,9 +105,45 @@
     border-radius: 1rem;
     
 }
-}
- 
 
+  ul{
+    border-style: none;
+  
+    }
+   
+}
+
+.radio-avatar {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;  
+}
+
+
+.radio-avatar-img{
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    height: 6rem;
+    width: 6rem;
+    border-style: solid;
+    border-radius: 3rem;
+    border-color: var(--color-secondary-border);
+    [type=radio]:checked + img {
+      border-radius:50%;
+      box-shadow:
+      
+		15px 0 0 0 rgba(255,0,0,0.5) inset,
+		0 15px 0 0 rgba(252,150,0,0.5) inset,
+		-15px 0 0 0 rgba(0,255,0,0.5) inset,
+		0 -15px 0 0 rgba(0,150,255,0.5) inset;
+    }
+
+    
+    cursor: pointer;
+
+}
 
  .button {
     padding: 1rem;

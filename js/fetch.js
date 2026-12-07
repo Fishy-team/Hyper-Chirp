@@ -1,6 +1,7 @@
 const url = () => `https://hyperchirp.vercel.app/api/chirps`;
 const postsFeed = document.querySelector('#posts-feed');
  const likeids = new Set();   //for having a tracker of liked posts
+const form = document.querySelector(".editor-box");
 
 //fetch ripples from the API
 export async function fetchRipples() {
@@ -17,18 +18,25 @@ export async function fetchRipples() {
 }
 
 function renderRipple(ripple) {
-  const { author_name, content, likes, id, sentiment } = ripple;
+  const { author_name, content, likes, id, sentiment, tag, is_anonymous, author_avatar } = ripple;
 
   const article = document.createElement('article');
   article.classList.add('card', 'post-card');
   const isliked = likeids.has(String(id));
   const heartSign = isliked ? '❤️' : '♡';
 
-  const displayName = author_name || 'Anonymous Fish';
-  const tagHTML = sentiment ? `<span class="post-tag">${sentiment}</span>` : ''; // ? is if and : is else
+  //used AI here: anonymous fish was not working after so many tries
+  //so now if the post is anonymous,it shows 'Anonymous Fish'.Otherwise shows the author's name and if they don't have one,falls back to 'Anonymous Fish'.
+  const displayName = is_anonymous ? "Anonymous Fish" : (author_name || "Anonymous Fish"); 
+  const activeTag = tag || sentiment; //if tag is not there, use sentiment
+  const tagHTML = activeTag ? `<span class="post-tag">${activeTag}</span>` : ''; // ? is if and : is else
+  const avatar = author_avatar || "assets/octopus.png"
 
   article.innerHTML = `
     <div class="post-header">
+      <div class="fish-avatar">
+        <img class="post-avatar" src="${avatar}" alt="profile"/>
+      </div>
       <div class="post-meta">
         <span class="post-author">${displayName}</span>
       </div>
@@ -49,26 +57,50 @@ function renderRipples(ripples) {
   });
 }
 
-async function Likeripples(id,btn){
-  if(btn.disabled) return;
+//create posts function
+export async function createPost(payload) {
+    try {
+        const response = await fetch(url(), {
+        method: "POST",
+        headers: {
+         "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(payload)
+        });
+      if (response.ok) {
+        const data = await response.json();
+        console.log(data);
+        handleSubmit();
+      }
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function handleSubmit() {
+  form.reset();
+  fetchRipples();
+}
+
+export async function likeRipple(id,btn){
+  if (btn.disabled) return;
   btn.disabled = true;
-  try{
+  try {
     const response = await fetch(`${url()}/${id}/like`,{method:`POST`});
     if(!response.ok) throw new Error("HTTP",response.status);
     const ripple= await response.json();
     btn.textContent= `❤️${ripple.likes}`;
      likeids.add(String(id));
     btn.classList.add('is-liked');
+    const ripple = await response.json();
+    btn.textContent = `❤️${ripple.likes}`;
 
-  }catch(error){
-    btn.textContent=`could not like, try again!`;
+  } catch(error) {
+    btn.textContent = `could not like, try again!`;
     console.error(error);
-  }finally{
-    btn.disabled=false;
+  } finally {
+    btn.disabled = false;
   }
 }
-postsFeed.addEventListener('click',(e)=>{
-  const Likebtn= e.target.closest('.like-btn');
-  if(!Likebtn) return;
-  Likeripples(Likebtn.dataset.id,Likebtn);
-})

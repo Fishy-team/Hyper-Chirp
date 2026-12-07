@@ -15,16 +15,54 @@
   <header>
     <nav>
       <ul>
-        <li><h4>The Pond</h4></li>
+        <li><img id="stinky-fish" src="assets/stinky fish.png" alt="stinky fish"/></li>
+          <li><h4>The Pond</h4></li>
         <li><h4>A place for every school of thought</h4></li>
         <li>          
           <div id="profile-name"></div>
         </li>
         <li>
           <img id="msg-bottle" src="assets/message-in-a-bottle.png" alt="Messages"/>     
-          <button id="profile-form-button"><img id="diver" src="assets/diver.png" alt="profile"/> </button>
+          <button id="profile-form-button"><img id="user-avatar" src="assets/octopus.png" alt="profile"/> </button>
           <dialog id="profile-form-dialog">
             <form id="profile-form">
+              <ul id="profile-img-list">
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish1" value="assets/crab.png" class="radio-avatar"/>
+                    <img src="assets/crab.png" alt="crab"/> 
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish2" value="assets/seahorse.png" class="radio-avatar"/>
+                    <img src="assets/seahorse.png" alt="seahorse"/>
+                  </label></li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish3" value="assets/danger.png" class="radio-avatar"/>
+                    <img src="assets/danger.png" alt="shark"/>
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish4" value="assets/moray-eel.png" class="radio-avatar"/>
+                    <img src="assets/moray-eel.png" alt="shark"/>
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish5" value="assets/whale.png" class="radio-avatar"/>
+                    <img src="assets/whale.png" alt="whale"/>
+                  </label>
+                </li>
+                <li>
+                  <label class="radio-avatar-img">
+                    <input type="radio" name="avatar" id="fish6" value="assets/diver.png" class="radio-avatar"/>
+                    <img src="assets/diver.png" class="profile-img" alt="diver"/>
+                  </label>
+                </li>
+              </ul>
               <label for="name">Display name</label>
               <input id="profile-form-display-name" type="text" placeholder="Your name" required name="author_name">
               <input type="submit" value="save"/>
@@ -116,13 +154,15 @@
 
       <div class="foryou">
         <!--For you box-->
-        <h3>For you</h3>
+        <h3>🌊 Around the Pond</h3>
       </div>
 
-      <div class="card editor-box">
+      <form class="card editor-box">
         <div class="editor-top">
-          <div class="fish-avatar">🐡</div>
-          <textarea class="post-input" placeholder="What's happening at the campus?" maxlength="280"></textarea>
+          <div class="fish-avatar">
+            <img id="post-form-avatar" class="post-avatar" src="assets/octopus.png" alt="profile"/>
+          </div>
+          <textarea class="post-input" name="content" placeholder="What's happening at the campus?" maxlength="280" required></textarea>
         </div>
 
         <div class="editor-feelings">
@@ -137,12 +177,12 @@
 
         <div class="editor-bottom">
           <label class="anonymous-label">
-            <input type="checkbox" class="anonymous-checkbox" />
+            <input type="checkbox" name="is_anonymous" class="anonymous-checkbox" />
             Post anonymously
           </label>
-          <button type="button" class="post-btn">Post</button>
+          <button type="submit" class="post-btn">Post</button>
         </div>
-      </div>
+      </form>
 
         <!--placeholder posts(will replace with JS later)-->
       <div id="posts-feed" class="ripples">
@@ -164,6 +204,22 @@
           </div>
         </article>
 
+        <!-- This example shows how searching for a sad feeling works. -->
+        <article class="card post-card">
+          <div class="post-header">
+            <div class="fish-avatar">🐡</div>
+            <div class="post-meta">
+              <span class="post-author">River Blue</span>
+              <span class="post-time">20m ago</span>
+            </div>
+            <span class="post-tag">😔Sad</span>
+          </div>
+          <p class="post-content">Feeling a little sad that the weekend is over.</p>
+          <div class="post-footer">
+            <button type="button" class="like-btn">♥ 3</button>
+          </div>
+        </article>
+
         <!-- post 2 anonymous with feelings tag-->
 
       </div>
@@ -182,6 +238,8 @@
       <!-- Visitors can type a word or topic into this search box. -->
       <label class="screen-reader-only" for="pond-search">Search Pond</label>
       <input id="pond-search" class="search-bar" type="search" placeholder="Search any post" />
+      <!-- Search results appear here while someone types. -->
+      <div id="search-preview" class="search-preview" aria-live="polite" hidden></div>
 
       <!-- This list highlights topics that are popular on the platform. -->
       <section class="trending-panel" aria-labelledby="trending-title">
