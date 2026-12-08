@@ -239,3 +239,40 @@ if (editForm) {
     document.activeElement?.blur();
   });
 }
+
+// to get the home screen back from "the-pond" button
+const pondlink = document.querySelector('a[href="#pond"].pond-nav-item');
+const mythoughts = document.querySelector('a[href="#my-thoughts"].pond-nav-item');
+const draftpage = document.querySelector('#draft-page');
+const feedside = document.querySelector('.feed-column');
+const rightside = document.querySelector('.right-sidebar');
+export function homepage(){
+    if (draftpage) draftpage.hidden= true;
+    if (feedside) {
+        feedside.hidden = false;
+        feedside.style.display='';}
+    if (rightside) {
+        rightside.hidden=false;
+        rightside.style.display='';}
+    pondlink?.classList.add('active');
+    mythoughts?.classList.remove('active')
+}
+pondlink?.addEventListener('click',(e)=>{
+    e.preventDefault();
+    homepage();
+})
+
+// to get the main post interaction on clicking "share a thought" button
+const sharethoughtbtn = document.querySelector('#shareThoughtBtn');
+const editorbox = document.querySelector('.editor-box');
+const postinput = document.querySelector('.post-input');
+sharethoughtbtn?.addEventListener('click',(e)=>{
+    if(typeof homepage =='function'){
+        homepage();
+    }
+
+    editorbox?.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>{
+        postinput?.focus({preventScroll:true});
+    },150);
+});
