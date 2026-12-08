@@ -8,18 +8,20 @@
     --color-secondary-border: #FFA844;
 
  }
+
 .pond-workspace, #draft-page{
   font-family:'Plus Jakarta Sans',sans-serif;
 }
+
 .Vibe-quote, .vibe-desc, .vibe-links, .university-title, .university-sub, .students-pill {
   font-family:'fruances',sans-serif;
 }
- body {
-    width: 100%;
-    margin: 0;
-    background-color: var(--color-background);
-    
- }
+
+body {
+  width: 100%;
+  margin: 0;
+  background-color: var(--color-background);
+}
 
  #nav-bar {
     display: flex;
@@ -43,7 +45,7 @@
    
  }
 
- #msg-bottle {
+ #status-indicator {
    height: 3rem;
    width: 3rem;
    
@@ -98,16 +100,16 @@
     
     
     #profile-img-list{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    margin: 2rem;
-
+      list-style-type: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin: 2rem;
     }
 
     #profile-form-name {
-      align-items: center;
-      padding: 3rem;
+      align-items:;
+      padding: 1rem;
     }
   }
 

@@ -22,7 +22,7 @@
           <div id="profile-name"></div>
         </li>
         <li>
-          <img id="msg-bottle" src="assets/message-in-a-bottle.png" alt="Messages"/>     
+          <img id="status-indicator" src="assets/dead-fish.png" alt="Backend not available"/>     
           <button id="profile-form-button"><img id="user-avatar" src="assets/octopus.png" alt="profile"/> </button>
           <dialog id="profile-form-dialog">
             <form id="profile-form">
@@ -62,11 +62,11 @@
                     <img src="assets/diver.png" class="profile-img" alt="diver"/>
                   </label>
                 </li>
-              </ul>
-              <label for="name">Display name</label>
+              
+              <li><label for="name">Display name</label>
               <input id="profile-form-display-name" type="text" placeholder="Your name" required name="author_name">
-              <input type="submit" value="save"/>
-              <button id="profile-form-close">Close</button>  
+              <input type="submit" value="save"/></li>
+              </ul>
             </form>        
           </dialog>
         </li>
@@ -132,10 +132,6 @@
         </div>
 
         <div class="sidebar-controls">
-          <button type="button" class="sidebar-gear-btn" aria-label="Settings">
-            <span aria-hidden="true">⚙️</span>
-            <span>Settings</span>
-          </button>
           <button type="button" class="sidebar-mode-pill">
             <span aria-hidden="true">📖</span>
             <span>Study Mode</span>

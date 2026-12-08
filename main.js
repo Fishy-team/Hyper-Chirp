@@ -1,12 +1,12 @@
-import { fetchRipples, createPost, likeRipple } from "./js/fetch.js";
+import { fetchRipples, createPost, likeRipple, getBackendStatus } from "./js/fetch.js";
 // register events, call other scripts from here. 
 
-const formButton = document.querySelector('#profile-form-button')
-const formDialog = document.querySelector('#profile-form-dialog')
-const closeButton = document.querySelector("#profile-form-close");
-const profileForm = document.getElementById("profile-form")
+const formButton = document.querySelector('#profile-form-button');
+const formDialog = document.querySelector('#profile-form-dialog');
+const profileForm = document.getElementById("profile-form");
 const form = document.querySelector(".editor-box");
 const postsFeed = document.querySelector('#posts-feed');
+const statusIndicator = document.getElementById("status-indicator");
 
 let selectedTag= "";
 const moodButtons = document.querySelectorAll(".mood-btn");
@@ -62,10 +62,6 @@ formButton.addEventListener('click', () => {
   formDialog.showModal();
 })
 
-closeButton.addEventListener("click", () => {
-  formDialog.close();
-});
-
 // initial load after 0 millis
 let delay = 0;
 (function loop() {
@@ -76,6 +72,25 @@ let delay = 0;
 
     loop();
   }, delay);
+})();
+
+
+let statusDelay = 0;
+(function statusLoop() {
+  setTimeout(async () => {
+    statusDelay = 50000
+    const backendStatus = await getBackendStatus();
+
+    if(backendStatus == true) {
+      statusIndicator.setAttribute("src", "assets/wave.png")
+      statusIndicator.setAttribute("alt", "Backend is available")
+    } else {
+      statusIndicator.setAttribute("src", "assets/dead-fish.png")
+      statusIndicator.setAttribute("alt", "Backend not available")
+    }
+
+    statusLoop();
+  }, statusDelay);
 })();
 
 postsFeed.addEventListener('click',(e)=>{
