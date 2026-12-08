@@ -20,7 +20,12 @@
     background-color: var(--color-background);
     
  }
-
+.vibe-desc,
+.vibe-links,
+.vibe-links a,
+.vibe-links span {
+  color: #000000;
+}
     
  nav {
     
@@ -523,9 +528,10 @@
 
 .vibe-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: 17px;
   line-height: 1.4;
-  color: #a8a29e;
+  color: black;
+  font-weight: bold;
 }
 
 .vibe-links {
@@ -533,12 +539,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  color: #78716c;
+  font-size: 13px;
+  color: #ffffff;
 }
 
 .vibe-links a {
-  color: #a8a29e;
+  color: #0b0b0b;
   text-decoration: none;
 }
 
