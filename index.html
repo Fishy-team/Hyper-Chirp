@@ -26,47 +26,48 @@
           <button id="profile-form-button"><img id="user-avatar" src="assets/octopus.png" alt="profile"/> </button>
           <dialog id="profile-form-dialog">
             <form id="profile-form">
-              <ul id="profile-img-list">
-                <li>
+                <div>
                   <label class="radio-avatar-img">
                     <input type="radio" name="avatar" id="fish1" value="assets/crab.png" class="radio-avatar"/>
                     <img src="assets/crab.png" alt="crab"/> 
                   </label>
-                </li>
-                <li>
+                </div>
+                <div>
                   <label class="radio-avatar-img">
                     <input type="radio" name="avatar" id="fish2" value="assets/seahorse.png" class="radio-avatar"/>
                     <img src="assets/seahorse.png" alt="seahorse"/>
-                  </label></li>
-                <li>
+                  </label></div>
+                <div>
                   <label class="radio-avatar-img">
                     <input type="radio" name="avatar" id="fish3" value="assets/danger.png" class="radio-avatar"/>
                     <img src="assets/danger.png" alt="shark"/>
                   </label>
-                </li>
-                <li>
+                </div>
+                <div>
                   <label class="radio-avatar-img">
                     <input type="radio" name="avatar" id="fish4" value="assets/moray-eel.png" class="radio-avatar"/>
                     <img src="assets/moray-eel.png" alt="shark"/>
                   </label>
-                </li>
-                <li>
+                </div>
+                <div>
                   <label class="radio-avatar-img">
                     <input type="radio" name="avatar" id="fish5" value="assets/whale.png" class="radio-avatar"/>
                     <img src="assets/whale.png" alt="whale"/>
                   </label>
-                </li>
-                <li>
+                </div>
+                <div>
                   <label class="radio-avatar-img">
                     <input type="radio" name="avatar" id="fish6" value="assets/diver.png" class="radio-avatar"/>
                     <img src="assets/diver.png" class="profile-img" alt="diver"/>
                   </label>
-                </li>
-              
-              <li><label for="name">Display name</label>
-              <input id="profile-form-display-name" type="text" placeholder="Your name" required name="author_name">
-              <input type="submit" value="save"/></li>
-              </ul>
+                </div>
+                <div id="display-name-input">
+                  <input id="profile-form-display-name" type="text" placeholder="Your name" required name="author_name">
+                </div>
+                <div>
+                  <input id="profile-submit-button" type="submit" value="Save"/>
+                </div>
+              </div>
             </form>        
           </dialog>
         </li>

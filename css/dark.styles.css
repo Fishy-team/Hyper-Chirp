@@ -74,55 +74,52 @@ body {
    border-radius: 3rem;
  }
 
- #profile-form-dialog{
+#profile-form-dialog{
   width: 60vw;
-  height: 20vw;
+  height: 40vh;
   
   &[open] {
     width: 60vw;
-    height: 20vw;
+    height: 40vh;
     background-color: var(--color-primary);
     border: 0;
     border-radius: 2rem;
     color: var(--color-text-on-primary);
-    
-    
   }
-  &::backdrop {
-    
-    backdrop-filter: blur(10px);
 
+  &::backdrop {
+    backdrop-filter: blur(10px);
   }
   
   #profile-form {
     display: grid;
-    grid-template-columns: repeat( 4, 1fr);
-    
-    
-    #profile-img-list{
-      list-style-type: none;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3rem;
-      margin: 2rem;
-    }
-
-    #profile-form-name {
-      align-items:;
-      padding: 1rem;
-    }
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2rem; 
   }
 
-  input {
-    background-color: #f3f0ed;
-    color: rgb(0, 0, 0);
-    width: 10rem;
+  
+
+  #display-name-input {
+    grid-column: span 2 / span 2;
+    grid-column-start: 1;
+    grid-row-start: 3;
+  }
+
+  #profile-form-display-name, #profile-submit-button {
+    background-color: var(--color-background);
+    width: 90%;
+    color: var(--color-text-on-primary);
     padding: 1rem;
-    border-radius: 1rem;
+    border-style: solid;
+    border-radius: 3rem;
+    border-color: var(--color-secondary-border);
     
+     
 }
-   
-}
+  }
+
+
 
 .radio-avatar {
   position: absolute;
