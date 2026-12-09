@@ -86,6 +86,21 @@ function handleSubmit() {
   fetchRipples();
 }
 
+export async function getBackendStatus() {
+  try {
+    const response = await fetch("https://hyperchirp.vercel.app/api/health")
+    
+    if(response.ok) {
+      const data = await response.json();
+      return data.ok
+    }
+    else return false;
+  } catch (error) {
+    console.log(error)
+    return false;
+  }
+}
+
 export async function likeRipple(id,btn){
   if (btn.disabled) return;
   btn.disabled = true;
@@ -105,6 +120,8 @@ export async function likeRipple(id,btn){
     btn.disabled = false;
   }
 }
+
+
 postsFeed.addEventListener("click", (e) => {
   const likeBtn = e.target.closest(".like-btn");
   if (!likeBtn) return;

@@ -8,10 +8,12 @@
     --color-secondary-border: #FFA844;
 
  }
-.pond-workspace,#draft-page{
+
+.pond-workspace, #draft-page{
   font-family:'Plus Jakarta Sans',sans-serif;
 }
-.Vibe-quote,.vibe-desc,.vibe-links,.university-title,.university-sub,.students-pill{
+
+.Vibe-quote, .vibe-desc, .vibe-links, .university-title, .university-sub, .students-pill {
   font-family:'fruances',sans-serif;
 }
  body {
@@ -32,7 +34,7 @@
     position: sticky;
  }
 
- ul {
+ #nav-bar {
     display: flex;
     align-items: center;
     padding: 0rem 2rem;
@@ -116,7 +118,7 @@
    
  }
 
- #msg-bottle {
+ #status-indicator {
    height: 3rem;
    width: 3rem;
    
@@ -145,40 +147,52 @@
    border-radius: 3rem;
  }
 
- #profile-form-dialog{
-  width: 50vw;
-  height: 40vw;
+#profile-form-dialog{
+  width: 60vw;
+  height: 40vh;
+  
   &[open] {
     width: 60vw;
-    height: 30vw;
+    height: 40vh;
     background-color: var(--color-primary);
     border: 0;
     border-radius: 2rem;
     color: var(--color-text-on-primary);
-    text-align: center; 
   }
+
   &::backdrop {
-    
     backdrop-filter: blur(10px);
-
   }
   
+  #profile-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2rem; 
+  }
 
-  input {
-    background-color: #f3f0ed;
-    color: rgb(0, 0, 0);
-    width: 10rem;
-    padding: 1rem;
-    border-radius: 1rem;
-    
-}
-
-  ul{
-    border-style: none;
   
-    }
-   
+
+  #display-name-input {
+    grid-column: span 2 / span 2;
+    grid-column-start: 1;
+    grid-row-start: 3;
+  }
+
+  #profile-form-display-name, #profile-submit-button {
+    background-color: var(--color-background);
+    width: 90%;
+    color: var(--color-text-on-primary);
+    padding: 1rem;
+    border-style: solid;
+    border-radius: 3rem;
+    border-color: var(--color-secondary-border);
+    
+     
 }
+  }
+
+
 
 .radio-avatar {
   position: absolute;
@@ -206,10 +220,7 @@
 		-15px 0 0 0 rgba(0,255,0,0.5) inset,
 		0 -15px 0 0 rgba(0,150,255,0.5) inset;
     }
-
-    
     cursor: pointer;
-
 }
 
  .button {
