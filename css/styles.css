@@ -18,30 +18,28 @@
    flex-direction: column;
    width: 40vw;
    max-width: 100%;
-   margin: 3rem auto 2rem auto;
+   margin: 1rem auto 2rem auto;
    gap: 1rem;
+   
+   
 }
-
-#around-the-pond-post {
-  position: sticky;
-  top: 8rem;
+  
 #foryou {
    display: flex;
    justify-content: center;
    align-items: center;
    width: 30rem;
-   padding: 0rem 1rem;
-   border-radius: 1rem;
+   padding: 0.2rem 1rem;
+   border-radius: 3rem;
    list-style: none;
    font-family: sans-serif;
-   font-size: 0.75rem;
-   height: 2rem;
-   margin: 2rem;
+   font-size: 0.9rem;
+   height: 2rem; 
    background-color: #1b1918;
-   color: #e7e5e4;
+   color: var(--color-text-on-primary);
    border: 1px solid var(--color-secondary-border);
 }
-}
+
 
 /* Editor section */
 .card {
@@ -52,9 +50,10 @@
 }
 
 .editor-box{
+  
    display: flex;
    flex-direction: column;
-   width: 540px;
+   width: 35rem;
    max-width: 100%;
    gap: 1rem;
    position: relative; /*so z-index works*/
@@ -126,12 +125,15 @@ textarea {
 
 /*placeholder for posts*/
 #posts-feed {
+  
+  margin-top: 1rem;
    display: flex;
    flex-direction: column;
    width: 33.75rem; 
    max-width: 100%;
    gap: 1rem;
    Color: var(--color-text-on-primary);
+   scroll-margin: 40rem;   
 }
 
 .post-card {

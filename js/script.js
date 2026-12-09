@@ -175,7 +175,7 @@ document.addEventListener("postsLoaded", () => {
 });
 
 const thoughtsLink = document.querySelector('a[href="#my-thoughts"]');
-const feedSection = document.querySelector(".feed-column");
+const feedSection = document.getElementById("feed-column");
 const draftPage = document.getElementById("draft-page");
 const closeBtn = document.getElementById("close-btn");
 const draftBox = document.getElementById("draft-box");
@@ -244,7 +244,7 @@ if (editForm) {
 const pondlink = document.querySelector('a[href="#pond"].pond-nav-item');
 const mythoughts = document.querySelector('a[href="#my-thoughts"].pond-nav-item');
 const draftpage = document.querySelector('#draft-page');
-const feedside = document.querySelector('.feed-column');
+const feedside = document.getElementById('feed-column');
 const rightside = document.querySelector('.right-sidebar');
 export function homepage(){
     if (draftpage) draftpage.hidden= true;

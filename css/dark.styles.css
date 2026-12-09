@@ -20,6 +20,9 @@
     width: 100%;
     margin: 0;
     background-color: var(--color-background);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    
     
  }
 .vibe-desc,
@@ -33,6 +36,7 @@
 header{
   position: sticky;
   top: 0;
+  z-index: 10;
 }
 
  #top-nav-bar {
@@ -48,6 +52,8 @@ header{
     color: var(--color-text-on-primary);
     border-bottom-style: groove;
     border-color: var(--color-secondary-border);
+    overflow: hidden;
+    
     
  }
  /* ////////////////////////waves and jellyfishes style//////////////////////// */
