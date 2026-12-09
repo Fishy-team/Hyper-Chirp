@@ -16,12 +16,23 @@
 .Vibe-quote, .vibe-desc, .vibe-links, .university-title, .university-sub, .students-pill {
   font-family:'fruances',sans-serif;
 }
-
-body {
-  width: 100%;
-  margin: 0;
-  background-color: var(--color-background);
+ body {
+    width: 100%;
+    margin: 0;
+    background-color: var(--color-background);
+    
+ }
+.vibe-desc,
+.vibe-links,
+.vibe-links a,
+.vibe-links span {
+  color: #000000;
 }
+    
+ nav {
+    
+    position: sticky;
+ }
 
  #nav-bar {
     display: flex;
@@ -38,6 +49,68 @@ body {
     border-color: var(--color-secondary-border);
     
  }
+ /* ////////////////////////waves and jellyfishes style//////////////////////// */
+ .pond-workspace {
+  position: relative;
+  overflow-x: clip;
+}
+
+.pond-workspace > *:not(.pond-bg-waves) {
+  position: relative;
+  z-index: 1;
+}
+
+.pond-bg-waves {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 55vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pond-bg-waves svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pond-bg-waves svg * {
+    animation: none !important;
+  }
+}
+.pond-jellyfish-left {
+  animation: jellyDriftLeft 8s ease-in-out infinite;
+}
+
+.pond-jellyfish-right {
+  animation: jellyDriftRight 10s ease-in-out infinite;
+}
+
+@keyframes jellyDriftLeft {
+  0%, 100% {
+    transform: translate(310px, 285px) scale(0.24, 0.65);
+  }
+  50% {
+    transform: translate(318px, 260px) scale(0.24, 0.65);
+  }
+}
+
+@keyframes jellyDriftRight {
+  0%, 100% {
+    transform: translate(1110px, 310px) scale(0.28, 0.55);
+  }
+  50% {
+    transform: translate(1100px, 280px) scale(0.28, 0.55);
+  }
+}
 
  #stinky-fish {
   height: 3rem;
@@ -466,9 +539,10 @@ body {
 
 .vibe-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: 17px;
   line-height: 1.4;
-  color: #a8a29e;
+  color: black;
+  font-weight: bold;
 }
 
 .vibe-links {
@@ -476,12 +550,12 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  color: #78716c;
+  font-size: 13px;
+  color: #ffffff;
 }
 
 .vibe-links a {
-  color: #a8a29e;
+  color: #0b0b0b;
   text-decoration: none;
 }
 
@@ -524,7 +598,7 @@ body {
   width:100%;
   height:100%;
   z-index:100;
-  background: rgba(0,0,0,0.65);
+  background: rgba(110, 83, 47, 0.65);
   backdrop-filter:blur(4rem);
   color: #f4f4f5;
  display:none;
