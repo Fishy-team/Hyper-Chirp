@@ -14,7 +14,7 @@
 <body>
   <header>
     <nav>
-      <ul id="nav-bar">
+      <ul id="top-nav-bar">
         <li><img id="stinky-fish" src="assets/stinky fish.png" alt="stinky fish"/></li>
         <li><h4>The Pond</h4></li>
         <li><h4>A place for every school of thought</h4></li>
@@ -79,7 +79,7 @@
   
   <main class="pond-workspace">
 
-    <aside class="left-sidebar" aria-label="Pond sidebar">
+    <aside id="left-sidebar" aria-label="Pond sidebar">
       <div class="left-sidebar-top">
         <nav class="pond-nav">
           <a href="#pond" class="pond-nav-item active">
@@ -147,13 +147,14 @@
 
     <!--center column-->
 
-    <section class="feed-column">
+    <section id="feed-column">
 
-      <div class="foryou">
+      <div id="around-the-pond-post">
+      <div id="foryou">
         <!--For you box-->
         <h3>🌊 Around the Pond</h3>
       </div>
-
+      <div id="top-posting-section">
       <form class="card editor-box">
         <div class="editor-top">
           <div class="fish-avatar">
@@ -180,6 +181,8 @@
           <button type="submit" class="post-btn">Post</button>
         </div>
       </form>
+      </div>
+      </div>
 
         <!--placeholder posts(will replace with JS later)-->
       <div id="posts-feed" class="ripples">
@@ -231,7 +234,7 @@
       <div id="saved-drafts"></div>
     </section>
     <!-- The right column holds search and popular topics. -->
-    <aside class="right-sidebar">
+    <aside id="right-sidebar">
       <!-- Visitors can type a word or topic into this search box. -->
       <label class="screen-reader-only" for="pond-search">Search Pond</label>
       <input id="pond-search" class="search-bar" type="search" placeholder="Search any post" />

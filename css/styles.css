@@ -9,37 +9,38 @@
 
  }
 
-
-
-
-
 /*---Feed/Posts section---*/
 
-.feed-column {
+#feed-column {
    display: flex;
    justify-content: center;
    align-items: center;
    flex-direction: column;
-   width: 600px;
+   width: 40vw;
    max-width: 100%;
    margin: 3rem auto 2rem auto;
    gap: 1rem;
 }
-.foryou {
+
+#around-the-pond-post {
+  position: sticky;
+  top: 8rem;
+#foryou {
    display: flex;
    justify-content: center;
    align-items: center;
-   width: 95%;
+   width: 30rem;
    padding: 0rem 1rem;
    border-radius: 1rem;
    list-style: none;
    font-family: sans-serif;
    font-size: 0.75rem;
    height: 2rem;
-   margin-top: 0;
+   margin: 2rem;
    background-color: #1b1918;
    color: #e7e5e4;
    border: 1px solid var(--color-secondary-border);
+}
 }
 
 /* Editor section */
@@ -234,22 +235,20 @@ textarea {
    align-items: flex-start;  /*stops sidebar from stretching*/
 }
 
-.left-sidebar, .right-sidebar {
-   width: 16rem;
-   position: sticky;    /*pins the sidebar while the feed scrolls*/
-   top: 1.5rem;
-}
 
 /*---Right sidebar section---*/
 
 
 /* Keep search and trending together in the right-hand column. */
-.right-sidebar {
+#right-sidebar {
+  position: sticky;
+  top: 7rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 20vw;
   flex-shrink: 0;
-  margin: 3rem 0 2rem 0;
+  margin: 1rem 3rem 3rem 2rem;
   color: var(--color-text-on-primary);
 }
 
@@ -381,6 +380,6 @@ textarea {
   }
 
   .left-sidebar {
-    position: static;
+    position: sticky;
   }
 }
