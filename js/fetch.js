@@ -37,18 +37,36 @@ function renderRipple(ripple) {
   article.innerHTML = `
     <div class="post-header">
       <div class="fish-avatar">
-        <img class="post-avatar" src="${avatar}" alt="profile"/>
+        <img class="post-avatar" alt="profile"/>
       </div>
       <div class="post-meta">
-        <span class="post-author">${displayName}</span>
+        <span class="post-author"></span>
       </div>
-      ${tagHTML}
     </div>
-    <p class="post-content">${content}</p>
+    <p class="post-content"></p>
     <div class="post-footer">
-      <button type="button" data-id="${id}" class="like-btn ${isliked ? 'is-liked' : ''}">${heartSign} ${likes ?? 0}</button>
+      <button type="button" class="like-btn"></button>
     </div>
   `;
+
+  //builds post card with DOM and textcontent instead of innerHTML
+  //so any untrusted content like <img> or <script> renders as plain text
+  article.querySelector('.post-avatar').src = avatar;
+  article.querySelector('.post-author').textContent = displayName;
+  article.querySelector('.post-content').textContent = content ?? "";
+
+  if (activeTag) {
+    const tagSpan = document.createElement('span');
+    tagSpan.className = 'post-tag';
+    tagSpan.textContent = activeTag;
+    article.querySelector('.post-header').appendChild(tagSpan);
+  }
+
+  const likeBtn = article.querySelector('.like-btn');
+  likeBtn.dataset.id = id;
+  likeBtn.classList.toggle('is-liked', isliked);
+  likeBtn.textContent = `${heartSign} ${likes ?? 0}`;
+
 
   return article;
 }
