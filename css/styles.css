@@ -9,38 +9,37 @@
 
  }
 
-
-
-
-
 /*---Feed/Posts section---*/
 
-.feed-column {
+#feed-column {
    display: flex;
    justify-content: center;
    align-items: center;
    flex-direction: column;
-   width: 600px;
+   width: 40vw;
    max-width: 100%;
-   margin: 3rem auto 2rem auto;
+   margin: 1rem auto 2rem auto;
    gap: 1rem;
+   
+   
 }
-.foryou {
+  
+#foryou {
    display: flex;
    justify-content: center;
    align-items: center;
-   width: 95%;
-   padding: 0rem 1rem;
-   border-radius: 1rem;
+   width: 30rem;
+   padding: 0.2rem 1rem;
+   border-radius: 3rem;
    list-style: none;
    font-family: sans-serif;
-   font-size: 0.75rem;
-   height: 2rem;
-   margin-top: 0;
+   font-size: 0.9rem;
+   height: 2rem; 
    background-color: #1b1918;
-   color: #e7e5e4;
+   color: var(--color-text-on-primary);
    border: 1px solid var(--color-secondary-border);
 }
+
 
 /* Editor section */
 .card {
@@ -51,9 +50,10 @@
 }
 
 .editor-box{
+  
    display: flex;
    flex-direction: column;
-   width: 540px;
+   width: 35rem;
    max-width: 100%;
    gap: 1rem;
    position: relative; /*so z-index works*/
@@ -125,12 +125,15 @@ textarea {
 
 /*placeholder for posts*/
 #posts-feed {
+  
+  margin-top: 1rem;
    display: flex;
    flex-direction: column;
    width: 33.75rem; 
    max-width: 100%;
    gap: 1rem;
    Color: var(--color-text-on-primary);
+   scroll-margin: 40rem;   
 }
 
 .post-card {
@@ -234,22 +237,20 @@ textarea {
    align-items: flex-start;  /*stops sidebar from stretching*/
 }
 
-.left-sidebar, .right-sidebar {
-   width: 16rem;
-   position: sticky;    /*pins the sidebar while the feed scrolls*/
-   top: 1.5rem;
-}
 
 /*---Right sidebar section---*/
 
 
 /* Keep search and trending together in the right-hand column. */
-.right-sidebar {
+#right-sidebar {
+  position: sticky;
+  top: 7rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 20vw;
   flex-shrink: 0;
-  margin: 3rem 0 2rem 0;
+  margin: 1rem 3rem 3rem 2rem;
   color: var(--color-text-on-primary);
 }
 
@@ -381,6 +382,6 @@ textarea {
   }
 
   .left-sidebar {
-    position: static;
+    position: sticky;
   }
 }
