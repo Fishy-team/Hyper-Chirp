@@ -8,11 +8,11 @@
     --color-secondary-border: #FFA844;
 
  }
-
+/* ///workspace font//// */
 .pond-workspace, #draft-page{
   font-family:'Plus Jakarta Sans',sans-serif;
 }
-
+/* ///font for every important detail putt together//  */
 .Vibe-quote, .vibe-desc, .vibe-links, .university-title, .university-sub, .students-pill {
   font-family:'fruances',sans-serif;
 }
